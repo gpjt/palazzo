@@ -12,10 +12,10 @@
 // the temple floor. The sea's is the green of shallow water.
 //
 // Walking into one navigates the browser to that site, as clicking a link
-// would (client/wwwad-links.js). The links are written once, here.
+// would (wwwad-links.js in wwwad-core). The links are written once, here.
 // ===========================================================================
 
-// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (scripts/sites.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
+// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (build.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
 const PORTAL_HREF = TEST && TEST.portalHref ? (typeof TEST.portalHref === 'string' ? { amagasa: TEST.portalHref } : TEST.portalHref) : {};
 const PORTAL = { x: 0, w: 1.3, h: 2.5, y: GY, face: 14.4, back: 12.8 };     // the street's door: 1.3 m by 2.5 m with a round head, in the back wall (z = 12.8) of an archway whose mouth is at z = 14.4
 const TEMPLE = { x: 28.3, z: 54.4, w: 1.3, h: 2.5, y: GY + 0.45 };          // the moor's door: the same size, free-standing at the centre of the tempietto, across the way in from the garden
@@ -187,7 +187,7 @@ function portalFrame() {
   }
   portalWays.frame(near, through);
 }
-// What happens on walking in is the shared code's (client/wwwad-links.js); this is what it needs from the palace.
+// What happens on walking in is the shared code's (wwwad-links.js in wwwad-core); this is what it needs from the palace.
 const portalWays = wwwadPortals({
   sign: document.getElementById('door'),
   identity: () => net.identity(),

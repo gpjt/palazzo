@@ -35,9 +35,9 @@ unchanged.
    to change. (Shown by this repository's tests.)
 2. **The test tools were copied a fourth time**, from Hainmoor's, and
    differ from those only in names, the palace's lighter settings for
-   software rendering, and where things stand. That is evidence for
-   sharing them; whether to is still undecided, and is Giles's to decide
-   once the street has moved too.
+   software rendering, and where things stand. Giles, 13 December 2026: the duplication
+   is to be addressed once the street has moved too; how is recorded as
+   open in `world-wide-wad`'s design note.
 3. **The portal test checks this side only**, with plain web servers
    standing in for the other three sites, as Hainmoor's does. Until this
    move the palace and the street were the last two real sites that one

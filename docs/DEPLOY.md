@@ -4,8 +4,10 @@ How this repository's build takes over `palazzo.gpjt.dev` from the one
 that has run there since 10 December 2026, built from the
 `world-wide-wad` repository.
 
-Status: **written on 13 December 2026 and not yet carried out.** What it
-rests on: the same steps, with the moor's names, were carried out by
+Status: **carried out by Giles**, who confirmed on 14 December 2026 that
+the palace was deployed this way and tested OK. Which of the checks he
+ran is not recorded. What the steps rested on when written (13
+December): the same steps, with the moor's names, were carried out by
 Giles for Hainmoor (`docs/DEPLOY.md` in that repository; reported done
 on 13 December 2026), and worked. Step 1 here (install, build, the
 server's start command) was rehearsed on a developer's machine from a
@@ -94,19 +96,21 @@ Then in a browser:
 
 ## Going back
 
-If anything is wrong, the old build is still on the VM, for as long as
-`scenes/palazzo` is still in `world-wide-wad`:
+This worked only until `/opt/wwwad` was next updated: the palace was
+taken out of `world-wide-wad` on 14 December 2026, and a `git pull`
+there removes the old build's files. Until then:
 
 ```
 sudo systemctl disable --now palazzo
 sudo systemctl enable --now wwwad@palazzo
 ```
 
+After it, going back means an earlier commit of this repository
+("Updating", below, with `git checkout <commit>` in place of `git pull`).
+
 ## Afterwards, in `/opt/wwwad`
 
-Until the palace is taken out of `world-wide-wad`, that repository still
-builds a copy of it, which nothing serves. Two things to know when
-updating the street there:
+Two things to know when updating the street there:
 
 - `sudo systemctl restart 'wwwad@*'` restarts only the instances that
   are running, so it leaves the palace alone. Do not `enable` or `start`

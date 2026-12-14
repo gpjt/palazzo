@@ -30,12 +30,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   the tools in `world-wide-wad/test/`.
 - `docs/DEPLOY.md` and `deploy/palazzo.service`: how it is deployed at
   `palazzo.gpjt.dev`.
-- **Not yet deployed from this repository.** The copy in `world-wide-wad`
-  (`scenes/palazzo`) is the one deployed, until Giles swaps them
-  (`docs/DEPLOY.md`); after that it is to be removed from there. Until
-  then, change the palace here and not there. Since the move the tests
-  have run in headless Chromium only; before it, Giles and friends
-  walked the deployed palace on desktops and phones.
+- Deployed from this repository: Giles confirmed on 14 December 2026 that
+  the swap was done and tested. The copy in `world-wide-wad` was then
+  removed; this is the only one. The tests run in headless Chromium
+  only.
 
 ## Commands
 

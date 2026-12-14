@@ -118,9 +118,14 @@ custom shader, and the stock `Water` for the lake. No post-processing.
   each route's label.
 - Never measured: frame rate on any particular device.
 
-## Still to do
+- Deployed from this repository: Giles confirmed on 14 December 2026
+  that he had swapped the services by `docs/DEPLOY.md` and tested it.
+  What he looked at, and on which devices, is not recorded.
 
-1. Deploying this repository's build in place of the one from
-   `world-wide-wad` (`docs/DEPLOY.md`).
-2. Then removing the palace from `world-wide-wad`, whose portal test
-   still walks between its own two scenes.
+## Done since the move
+
+1. This repository's build deployed in place of the one from
+   `world-wide-wad` (confirmed 14 December 2026).
+2. The palace removed from `world-wide-wad` (14 December 2026). The
+   street's portal test there now uses a stand-in for this site: each
+   side is tested alone.

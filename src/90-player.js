@@ -14,13 +14,16 @@ const PLACES = [   // name, x, z, heading (180 = out over the lake, smaller = to
   ['Hainmoor door', 28.3, 52.7, 0, 0],                     // in the tempietto with the door to the moor behind, facing the garden
   ['Nerathis door', 0, 48.8, 0, 0],                        // at the head of the water steps with the lake behind, facing the palace
 ];
+// Places by portals are left out of the Places menu, so that portals are found by walking. They are still places: the site at
+// the other end of each portal asks for its one by name, and place.json lists them all.
+const OFF_MENU = ['Amagasa door', 'Hainmoor door', 'Nerathis door'];
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: -2, yaw: PI },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z, g) => g < 0.12 && !(Math.abs(x) < 4 && z > 49.4 && z < 54.2),       // no wading into the lake, except down the quay's water steps, where the door to Nerathis stands
-  places: PLACES,
+  places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server

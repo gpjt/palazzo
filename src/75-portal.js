@@ -21,7 +21,7 @@ const PORTAL = { x: 0, w: 1.3, h: 2.5, y: GY, face: 14.4, back: 12.8 };     // t
 const TEMPLE = { x: 28.3, z: 54.4, w: 1.3, h: 2.5, y: GY + 0.45 };          // the moor's door: the same size, free-standing at the centre of the tempietto, across the way in from the garden
 const SEA = { x: 0, z: 53.3, w: 1.3, h: 3.0, y: -0.6 };                      // the sea's door: taller, standing free on the water steps with its sill 0.6 m under the lake
 const PORTALS = [
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'catwalk', back: 'Amagasa door' },             // each arrives by the portal that leads back here
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'palazzo-gate', back: 'Amagasa door' },             // each arrives by the portal that leads back here
   { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || WWWAD_SITES.hainmoor, arrive: 'lariano-gate', back: 'Hainmoor door' },
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || WWWAD_SITES.nerathis, arrive: 'palazzo-door', back: 'Nerathis door' },
 ];

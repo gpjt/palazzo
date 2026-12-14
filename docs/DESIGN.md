@@ -105,7 +105,10 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 - **A portal names the place it leads back to** (`back` in `PORTALS`),
   and each other site's portal here asks for that place by name
   (`#arrive=amagasa-door`, `#arrive=hainmoor-door`,
-  `#arrive=nerathis-door`). Renaming one of those three places breaks
+  `#arrive=nerathis-door`). Those three places are left out of the
+  Places menu (`OFF_MENU` in `src/90-player.js`), so that the doors are
+  found by walking: decision 25 in `world-wide-wad`'s design note, 14
+  December 2026. Renaming one of those three places breaks
   the way in from another site, which no test here can see.
 - Plants are placed from seeded random streams. Changing a seed or a
   count moves things, so run `npm run test:walk` afterwards.

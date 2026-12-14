@@ -6,11 +6,6 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
 const shared = (...f) => fs.readFileSync(path.join(root, 'node_modules', ...f), 'utf8');
 const client = [['wwwad-core', 'client', 'wwwad.js'], ['wwwad-core', 'client', 'wwwad-chat.js'], ['wwwad-core', 'client', 'wwwad-visitors.js'], ['wwwad-core', 'client', 'wwwad-links.js'], ['wwwad-walk', 'wwwad-walk.js']].map((f) => shared(...f)).join('\n');
-// Where the portals lead: sites.json (each site on its own port of this machine) unless WWWAD_SITES names another file,
-// as `WWWAD_SITES=deploy/sites.json npm run build` does for the deployed addresses. ":8765/" means "the host this page came from, port 8765".
-const sitesFile = path.resolve(root, process.env.WWWAD_SITES || 'sites.json'), sites = JSON.parse(fs.readFileSync(sitesFile, 'utf8'));
-for (const name of ['amagasa', 'hainmoor', 'nerathis']) if (typeof sites[name] !== 'string' || !/^(:\d{1,5}\/|https:\/\/[a-z0-9.-]+(:\d{1,5})?\/)$/.test(sites[name])) throw new Error(`${sitesFile}: "${name}" must be like ":8765/" or "https://example.org/"`);
-const sitesConstant = () => `const WWWAD_SITES = ${JSON.stringify(sites)};       // where the portals lead: see build.mjs`;
 // The views through the portals: small pictures of the other places, carried in the page, because code here cannot draw another site's scene.
 // The view through the portal to the street is rendered from that scene. To remake it after the street changes, in the street's
 // repository (gpjt/amagasa):
@@ -26,7 +21,7 @@ const sitesConstant = () => `const WWWAD_SITES = ${JSON.stringify(sites)};      
 // and copy its shots/portal-view.jpg over src/portal-nerathis.jpg here.
 const data = (f) => `'data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'src', f)).toString('base64')}'`;
 const picture = `const PICTURE_AMAGASA = ${data('portal-amagasa.jpg')};\nconst PICTURE_HAINMOOR = ${data('portal-hainmoor.jpg')};\nconst PICTURE_NERATHIS = ${data('portal-nerathis.jpg')};`;
-const code = client + '\n' + sitesConstant() + '\n' + picture + '\n' + parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');
+const code = client + '\n' + picture + '\n' + parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8')).join('\n');
 const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');
 if (!page.includes('/*__CODE__*/')) throw new Error('placeholder missing');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });

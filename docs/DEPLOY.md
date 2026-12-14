@@ -65,7 +65,7 @@ the whole thing, and what each nginx must do, are in `docs/DEPLOY.md` of
    sudo systemctl daemon-reload
    sudo systemctl disable --now wwwad@palazzo
    sudo systemctl enable --now palazzo
-   journalctl -u palazzo -n 20
+   sudo journalctl -u palazzo -n 20
    ```
 
    The two cannot run at once: they want the same port. The log should

@@ -43,6 +43,14 @@ unchanged.
    move the palace and the street were the last two real sites that one
    test walked a browser between.
 
+**Since then (14 December 2026):** the copied test tools are gone from
+this repository. They are shared: wwwad-core's `test/tools/` and
+wwwad-walk's, run from `node_modules` and told about this site by
+`test/site.cjs`. The checks are the ones the copies made, by name, apart
+from two in the published-page test that were each split in two. What
+the tools need of a page is now written down, in each library's
+`docs/TESTING.md`.
+
 ## The files
 
 Test flag `window.__PALAZZO_TEST__`; served on port 8766. Real lights: a

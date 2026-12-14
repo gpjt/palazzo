@@ -14,12 +14,12 @@ const sitesConstant = () => `const WWWAD_SITES = ${JSON.stringify(sites)};      
 // The views through the portals: small pictures of the other places, carried in the page, because code here cannot draw another site's scene.
 // The view through the portal to the street is rendered from that scene. To remake it after the street changes, in the street's
 // repository (gpjt/amagasa):
-//   node test/shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
+//   npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
 // and copy its shots/portal_view.jpg over src/portal-amagasa.jpg here.
-// The picture of the palace that the other sites show is made here:   node test/shot.cjs '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"intro":0,"fov":40}]}'
+// The picture of the palace that the other sites show is made here:   npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"intro":0,"fov":40}]}'
 // The view through the door to the moor is a picture rendered from that site, which is in a repository of its own since 13 December 2026
 // (it was made here before that). To remake it after the moor changes, in that repository:
-//   node test/shot.cjs '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
+//   npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
 // and copy its shots/portal_view.jpg over src/portal-hainmoor.jpg here.
 // The view through the portal to Nerathis is a picture rendered from that site, which is in a repository of its own. To remake it after Nerathis changes,
 // in that repository:   node test/shot.cjs '{"out":"portal-view.jpg","w":328,"h":400,"at":[0,5.2,27],"yaw":0,"pitch":3,"t":3}'

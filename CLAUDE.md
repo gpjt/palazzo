@@ -17,17 +17,19 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - `src/*.js` the scene, joined in name order; `src/page.html` the page.
   `build.mjs` joins wwwad-core's client files, wwwad-walk and the scene
   into `dist/index.html`. `place.json` is what the server is told about
-  the place. `scripts/serve.cjs` runs the server from wwwad-core.
+  the place. `npm run serve` runs wwwad-core's server (its `scripts/serve.cjs`).
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
-  impossible move. `test/portal.cjs` checks that the two agree.
-- `test/`: `browser.cjs` is what the tests share. `prod.cjs` the page as
-  published; `live.cjs` the page running its own frame loop under real
-  input; `fail.cjs` what it says when it cannot start; `shot.cjs`
-  pictures and walking routes (`walk.json`); `presence.cjs` two browsers
-  against core's real server; `portal.cjs` this side of the three
-  portals, with stand-ins for the other sites. They were adapted from
-  the tools in `world-wide-wad/test/`.
+  impossible move. The portal test checks that the two agree.
+- `test/`: `site.cjs` says what the shared test tools need to know
+  about this site (its name, its test flag, where to stand, its
+  portals); `walk.json` are its walking routes.
+  The tools themselves are in `node_modules`: wwwad-core's `test/tools/`
+  (`prod`, `fail`, `shot`) and wwwad-walk's (`prod`, `live`, `presence`,
+  `portal`), each with a `docs/TESTING.md` beside it that says what they
+  need of the page. Until 14 December 2026 this repository had its own
+  copies. A fix to a tool is made in its library, and this site pinned
+  to the new commit.
 - `docs/DEPLOY.md` and `deploy/palazzo.service`: how it is deployed at
   `palazzo.gpjt.dev`.
 - Deployed from this repository: Giles confirmed on 14 December 2026 that
@@ -41,7 +43,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 npm run check       # build + syntax check
 npm test            # check, then test:page, test:walk, test:presence, test:portal
 npm run serve       # http://127.0.0.1:8766/
-node test/shot.cjs '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
+npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```
 
 The tests assert: a failed check prints `FAIL` and the exit code is 1.
@@ -52,13 +54,13 @@ page's web fonts (`NO_FONTS=1` tests the fallback instead).
 
 `test/walk.json` holds the expected end point of every leg of the walking
 routes. If a deliberate change to geometry moves them, check the new
-routes by eye and then re-record with `RECORD=1 node test/shot.cjs
+routes by eye and then re-record with `RECORD=1 npm run shot --
 walk.json`. Never re-record just to make a failure go away.
 
 ## Rules for working here
 
 - **Look at what you build.** A 3D scene cannot be reviewed by reading
-  code. After any visual change, render pictures with `test/shot.cjs` and
+  code. After any visual change, render pictures with `npm run shot` and
   view them. After any change to geometry or colliders, run
   `npm run test:walk`.
 - **The page works alone.** With the server unreachable it must still

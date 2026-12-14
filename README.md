@@ -18,9 +18,8 @@ existed; it was then kept in that repository and deployed from there at
 here, with its history, and rebuilt on wwwad-core and wwwad-walk; the
 place itself is unchanged. Three portals lead out, to Amagasa Street,
 Hainmoor and Nerathis, and each of those has a portal here. See
-`docs/DESIGN.md`; `docs/DEPLOY.md` is how this repository's build took
-the old one's place on the server, which Giles confirmed done on 14
-December 2026; the copy in `world-wide-wad` has since been removed.
+`docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
+deployed, at `palazzo.gpjt.dev`.
 
 ## Commands
 

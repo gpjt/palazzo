@@ -1,7 +1,6 @@
-# The Palazzo Lariano, as a service of its own on the VM that runs the World-wide WAD sites. It takes the place of
-# wwwad@palazzo, which ran the palace from the world-wide-wad repository, on the same port and with the same settings file.
-# Install as /etc/systemd/system/palazzo.service, then:
+# The Palazzo Lariano as a systemd service. Install as /etc/systemd/system/palazzo.service, then:
 #
+#   systemctl daemon-reload
 #   systemctl enable --now palazzo
 #
 # It reads its settings from /etc/wwwad/palazzo.env. See docs/DEPLOY.md.

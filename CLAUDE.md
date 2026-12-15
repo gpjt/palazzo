@@ -32,10 +32,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   to the new commit.
 - Nothing about a bot is here (decision 29 in `world-wide-wad`'s design
   note). A bot has a repository of its own, and what lets it in is a
-  line in the list of bots on the machine. Flavio, the gardener
-  (`gpjt/flavio-bot`), walks a round of the lower garden's four
-  flowerbeds: if a bed, the fountain or the lemon pots there move, his
-  route needs checking again, as his README says.
+  line in the list of bots on the machine. Do not add bot code, service
+  files or tests to this repository.
 - `docs/DEPLOY.md`, `deploy/palazzo.service` and `deploy/nginx.conf` (this
   site's part of the web server's configuration): how it is deployed at
   `palazzo.gpjt.dev`.

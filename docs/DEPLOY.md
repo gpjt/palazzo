@@ -29,6 +29,7 @@ include it the same day, and reports that it went smoothly.
 | Port | 8766, on `127.0.0.1` |
 | Settings | `/etc/wwwad/palazzo.env` |
 | nginx | `/etc/nginx/wwwad/palazzo.conf`, from `deploy/nginx.conf` |
+| Bots | let in by the list in `/etc/wwwad/palazzo-bots.txt`, once `WWWAD_ALLOWED_BOTS` in the settings names it (see "Bots") |
 
 It runs as the user `wwwad`. Its server is `wwwad-core`'s, which
 `npm ci` fetches at the commit `package.json` names.
@@ -104,6 +105,27 @@ once").
    ```
    https://palazzo.gpjt.dev/auth/google/callback
    ```
+
+## Bots
+
+The palace's server lets in the bots listed in
+`/etc/wwwad/palazzo-bots.txt`, one `Name: key` line each
+(wwwad-core's `docs/BOTS.md`), once `WWWAD_ALLOWED_BOTS` in the settings
+file names it; the server rereads the list when it changes. That file
+is all this site has to do with a bot. A bot's code, service and deploy
+steps are in its own repository, which also says how to add its line
+here.
+
+To make the list and name it in the settings (not yet done on Giles's
+machine when this was written, 15 December 2026):
+
+```
+sudo touch /etc/wwwad/palazzo-bots.txt
+sudo chown root:wwwad /etc/wwwad/palazzo-bots.txt
+sudo chmod 640 /etc/wwwad/palazzo-bots.txt
+echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/palazzo-bots.txt" | sudo tee -a /etc/wwwad/palazzo.env > /dev/null
+sudo systemctl restart palazzo
+```
 
 ## Checking it
 

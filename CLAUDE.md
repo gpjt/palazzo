@@ -65,8 +65,15 @@ page's web fonts (`NO_FONTS=1` tests the fallback instead).
 
 `test/walk.json` holds the expected end point of every leg of the walking
 routes. If a deliberate change to geometry moves them, check the new
-routes by eye and then re-record with `RECORD=1 npm run shot --
-walk.json`. Never re-record just to make a failure go away.
+routes by eye and then re-record with `RECORD=all npm run shot --
+walk.json`, which rewrites every expectation in the file: look at each
+one it changes (`git diff test/walk.json`). For a route just added,
+`RECORD=new npm run shot -- walk.json` records only the entries that
+have no expectation, and writes nothing if one that has fails.
+(`RECORD=1`, the old way, is refused since wwwad-core `73d34c3`.)
+Never re-record just to make a failure go away. Every route's result
+also has `y0`, the height it set off from: a floor built over a
+route's starting point shows there first.
 
 ## Rules for working here
 

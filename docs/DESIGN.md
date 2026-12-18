@@ -229,6 +229,18 @@ npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0
   phone. From another machine, the public page is the one built from
   this repository and each picture comes as the file here, sent by
   nginx.
+- Moved to wwwad-core `73d34c3` and wwwad-walk `787e097` (18 December
+  2026), which change the test tools and nothing a visitor meets: a
+  picture is taken with every fade run to its end, the quick page test
+  checks each place's height against `place.json`, and a route's
+  result has `y0`, the height it set off from. Every part of the suite
+  passes. The presence test timed out once at signing in, on a machine
+  busy with other work, and passed when run again by itself. The
+  routes were recorded again for `y0`: 29 lines gained it, and one
+  end point that came out a hundredth of a metre away was put back as
+  it was. A door's picture was looked at: no boot log, no fade. Not
+  deployed: the page built now differs from the one on the web only in
+  comments and in what a function that tests call reports.
 
 ## Done since the move
 

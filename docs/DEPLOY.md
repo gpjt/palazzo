@@ -247,7 +247,7 @@ Then in a browser:
 3. Walk through each of the three portals, and come back through the
    portal that leads back from each site. They are not in the Places
    menu: the door to the street is the archway under the garden stair,
-   the one to Hainmoor is in the tempietto, and the one to Nerathis is
+   the one to the Interstice is in the tempietto, and the one to Nerathis is
    at the foot of the water steps on the quay.
 4. On a phone: walk, look, and open the chat.
 

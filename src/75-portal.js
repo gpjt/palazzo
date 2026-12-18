@@ -3,7 +3,7 @@
 // The ways out of the palace: stone doorways. One is in the back of the archway
 // under the stair landing, where a wall fountain used to be, and leads to
 // Amagasa Street; one stands by itself in the middle of the tempietto and leads
-// to Hainmoor; one stands in the lake at the foot of the quay's water steps,
+// to the Interstice, the tower with a door to every place; one stands in the lake at the foot of the quay's water steps,
 // half under, and leads to Nerathis: one wades down the steps and through it.
 // Each is a plain stone surround, and in it, through a slow mist,
 // the other place: a small picture of that scene. The pictures are files beside
@@ -11,8 +11,8 @@
 // is asked for as its door is made, and until it has come the door shows only
 // mist. It stays so if the picture never comes.
 // Light runs round the edge of the door, and motes of it drift up.
-// The street's is gold and violet. The moor's is silver, and its fog lies on
-// the temple floor. The sea's is the green of shallow water.
+// The street's is gold and violet. The Interstice's is the colour of paper
+// and of ink. The sea's is the green of shallow water.
 //
 // Walking into one navigates the browser to that site, as clicking a link
 // would (wwwad-links.js in wwwad-core). The links are written once, here.
@@ -23,11 +23,11 @@
 // the build, with ports on this machine by default; decision 26 in world-wide-wad's DESIGN.md.) A test can name others (portalHref).
 const PORTAL_HREF = TEST && TEST.portalHref ? (typeof TEST.portalHref === 'string' ? { amagasa: TEST.portalHref } : TEST.portalHref) : {};
 const PORTAL = { x: 0, w: 1.3, h: 2.5, y: GY, face: 14.4, back: 12.8 };     // the street's door: 1.3 m by 2.5 m with a round head, in the back wall (z = 12.8) of an archway whose mouth is at z = 14.4
-const TEMPLE = { x: 28.3, z: 54.4, w: 1.3, h: 2.5, y: GY + 0.45 };          // the moor's door: the same size, free-standing at the centre of the tempietto, across the way in from the garden
+const TEMPLE = { x: 28.3, z: 54.4, w: 1.3, h: 2.5, y: GY + 0.45 };          // the Interstice's door: the same size, free-standing at the centre of the tempietto, across the way in from the garden
 const SEA = { x: 0, z: 53.3, w: 1.3, h: 3.0, y: -0.6 };                      // the sea's door: taller, standing free on the water steps with its sill 0.6 m under the lake
 const PORTALS = [
   { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'palazzo-gate', back: 'Amagasa door' },             // each arrives by the portal that leads back here
-  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'lariano-gate', back: 'Hainmoor door' },
+  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'palazzo-door', back: 'Interstice door' },
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'palazzo-door', back: 'Nerathis door' },
 ];
 
@@ -52,7 +52,7 @@ function doorSheet(key, PW, PH, r, spring, o) {
         vec2 d = vec2((vUv.x - 0.5) * uSize.x, vUv.y * uSize.y);                 // metres from the middle of the sill
         float r = uDoor.x, spring = uDoor.y, h = spring + r;
         float sd = d.y > spring ? length(d - vec2(0.0, spring)) - r : max(abs(d.x) - r, -d.y);       // distance from the edge of the door, negative inside it
-        vec3 gold = uA, violet = uB;                                             // the door's two colours: gold and violet for the street's, silver and grey-green for the moor's
+        vec3 gold = uA, violet = uB;                                             // the door's two colours: gold and violet for the street's, paper and ink for the Interstice's
         // inside: the picture, its middle part, swimming a little as if seen through moving air
         vec2 c = d - vec2(0.0, h * 0.5); float turn = 0.03 * sin(uTime * 0.31), cs = cos(turn), sn = sin(turn);
         vec2 q = mat2(cs, -sn, sn, cs) * c + vec2(sin(d.y * 3.0 + uTime * 0.8), cos(d.x * 4.0 + uTime * 0.7)) * 0.008;
@@ -118,11 +118,11 @@ function doorTablet(text) {
 
 function buildPortal() {
   animated.push((t) => { portalClock.value = t; moteScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360)); });       // so a mote is the same size in the world on any screen
-  buildStreetDoor(); buildMoorDoor(); buildSeaDoor();
+  buildStreetDoor(); buildTempleDoor(); buildSeaDoor();
 }
 function buildSeaDoor() {
   const { x, z, w, h, y } = SEA, r = w / 2, spring = h - r, PW = w + 1.0, PH = h + 0.6, T2 = 0.15;
-  // the same surround as the moor's door, standing free in the water: two jambs and a round head, with the tablet on top; it can be waded round
+  // the same surround as the door in the tempietto, standing free in the water: two jambs and a round head, with the tablet on top; it can be waded round
   for (const s of [-1, 1]) { slab('stone', x + s * r - (s < 0 ? 0.2 : 0), x + s * r + (s > 0 ? 0.2 : 0), y, y + spring, z - T2, z + T2, { d: true }); collideBox(x + s * r - (s < 0 ? 0.2 : 0), x + s * r + (s > 0 ? 0.2 : 0), z - T2, z + T2, y, y + h); }
   addGeo('stone', new THREE.TorusGeometry(r + 0.1, 0.1, 8, 24, PI).scale(1, 1, T2 / 0.1).translate(x, y + spring, z), { d: true });
   slab('stone', x - 0.78, x + 0.78, y + h + 0.2, y + h + 0.56, z - 0.06, z + 0.06, { d: true });
@@ -146,37 +146,19 @@ function buildStreetDoor() {
   slab('stone', x - 1.32, x + 1.32, y + 4.52, y + 5.1, face, face + 0.07, { d: true });       // the tablet over the keystone
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.47).translate(x, y + 4.81, face + 0.075), std({ map: doorTablet('AMAGASA-DŌRI'), roughness: 0.9 })); plate.layers.set(1); scene.add(plate);
 }
-function buildMoorDoor() {
+function buildTempleDoor() {       // the Interstice's door, in the tempietto. (Until 18 December 2026 it led to Hainmoor, and the moor's fog lay on the floor round it.)
   const { x, z, w, h, y } = TEMPLE, r = w / 2, spring = h - r, PW = w + 1.0, PH = h + 0.6, T2 = 0.15;       // T2: half the thickness of the surround
   // the same surround, standing free: two jambs, a round head and a sill, with the tablet on top; it can be walked round
   for (const s of [-1, 1]) { slab('stone', x + s * r - (s < 0 ? 0.2 : 0), x + s * r + (s > 0 ? 0.2 : 0), y, y + spring, z - T2, z + T2, { d: true }); collideBox(x + s * r - (s < 0 ? 0.2 : 0), x + s * r + (s > 0 ? 0.2 : 0), z - T2, z + T2, y, y + h); }
   addGeo('stone', new THREE.TorusGeometry(r + 0.1, 0.1, 8, 24, PI).scale(1, 1, T2 / 0.1).translate(x, y + spring, z), { d: true });
   slab('stone', x - r - 0.3, x + r + 0.3, y, y + 0.05, z - 0.32, z + 0.32, { d: true });
   slab('stone', x - 0.78, x + 0.78, y + h + 0.2, y + h + 0.56, z - 0.06, z + 0.06, { d: true });
-  const text = std({ map: doorTablet('HAINMOOR'), roughness: 0.9 });
+  const text = std({ map: doorTablet('INTERSTICE'), roughness: 0.9 });
   for (const s of [-1, 1]) { const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.3).rotateY(s < 0 ? PI : 0).translate(x, y + h + 0.38, z + s * 0.065), text); plate.layers.set(1); scene.add(plate); }
-  const mat = doorSheet('hainmoor', PW, PH, r, spring, { a: [0.86, 0.9, 0.88], b: [0.5, 0.62, 0.58], gain: 1.15, mist: 0.5, both: true });
+  const mat = doorSheet('interstice', PW, PH, r, spring, { a: [0.98, 0.94, 0.82], b: [0.42, 0.36, 0.3], gain: 0.86, mist: 0.3, both: true });
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH).rotateY(PI).translate(x, y + PH / 2, z), mat); sheet.layers.set(1); sheet.renderOrder = 2; scene.add(sheet);       // faces the way in from the garden
   const spots = []; for (let i = 0; i < 44; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; spots.push([x + (a - 0.5) * 2.2, z + (b - 0.5) * 2.6]); }
-  doorMotes(spots, y, 3.0, [0.8, 0.86, 0.84]);
-
-  // The moor's fog, lying on the temple floor: thickest at the door, gone by the columns.
-  const fogMat = new THREE.ShaderMaterial({ uniforms: { uTime: portalClock }, transparent: true, depthWrite: false,
-    vertexShader: /* glsl */`
-      varying vec2 vP;
-      void main() { vP = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */`
-      uniform float uTime; varying vec2 vP;
-      float hashF(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float mistF(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hashF(i), hashF(i + vec2(1.0, 0.0)), f.x), mix(hashF(i + vec2(0.0, 1.0)), hashF(i + vec2(1.0, 1.0)), f.x), f.y); }
-      void main() {
-        float d = length(vP), m = mistF(vP * 1.4 + vec2(uTime * 0.07, -uTime * 0.05)) * 0.6 + mistF(vP * 3.3 - vec2(uTime * 0.09, uTime * 0.06)) * 0.4;
-        float a = smoothstep(2.5, 0.2, d + (m - 0.5) * 1.4) * (0.35 + 0.5 * m);
-        gl_FragColor = vec4(vec3(0.74, 0.78, 0.78), a * 0.8);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }` });
-  const fog = new THREE.Mesh(new THREE.CircleGeometry(2.6, 28).rotateX(-PI / 2), fogMat); fog.position.set(x, y + 0.06, z); fog.layers.set(1); fog.renderOrder = 1; scene.add(fog);
+  doorMotes(spots, y, 3.0, [0.98, 0.94, 0.82]);
 }
 
 // Called every frame while walking: say where a door leads as the visitor comes up to it, and take them there when they walk in.
@@ -188,7 +170,7 @@ function portalFrame() {
     if (garden && out < 7 && Math.abs(P.x - x) < 4 + out * 0.4 && Math.cos(P.yaw) > 0.2) near = PORTALS[0];       // near it and facing it, not with their back to it having just arrived
     if (garden && P.z < back + 0.75 && Math.abs(P.x - x) < w / 2 + 0.1) through = PORTALS[0];       // right up to the door
   }
-  { // the moor's door, which can be walked into from either side
+  { // the Interstice's door, which can be walked into from either side
     const { x, z, w, y } = TEMPLE, inside = Math.abs(P.gy - y) < 0.3, dz = P.z - z, fz = -Math.cos(P.yaw);
     if (Math.abs(P.gy - y) < 0.8 && Math.hypot(P.x - x, dz) < 6.5 && Math.abs(P.x - x) < 1.2 + Math.abs(dz) * 0.7 && fz * (dz > 0 ? -1 : 1) > 0.2) near = PORTALS[1];
     if (inside && Math.abs(dz) < 0.3 && Math.abs(P.x - x) < w / 2 - 0.05) through = PORTALS[1];

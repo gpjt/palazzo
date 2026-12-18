@@ -11,12 +11,12 @@ const PLACES = [   // name, x, z, heading (180 = out over the lake, smaller = to
   ['Terrace', 0, 3.5, 152, -3], ['Loggia', 0, -12.8, 180, -1], ['Great hall', 0, -27.2, 180, 0], ['Stair landing', 0, 12.6, 160, -6],
   ['Fountain garden', 0, 34.5, 0, 9], ['Quay', -1.5, 46.8, 143, -2], ['Tempietto', 26.6, 52.5, 118, 0], ['Forecourt', 0, -57, 180, 6],
   ['Amagasa door', 0, 18.5, 180, 2],                       // just outside the archway that leads to the street, as if having stepped out of it
-  ['Hainmoor door', 28.3, 52.7, 0, 0],                     // in the tempietto with the door to the moor behind, facing the garden
+  ['Interstice door', 28.3, 52.7, 0, 0],                   // in the tempietto with the door to the Interstice behind, facing the garden
   ['Nerathis door', 0, 48.8, 0, 0],                        // at the head of the water steps with the lake behind, facing the palace
 ];
 // Places by portals are left out of the Places menu, so that portals are found by walking. They are still places: the site at
 // the other end of each portal asks for its one by name, and place.json lists them all.
-const OFF_MENU = ['Amagasa door', 'Hainmoor door', 'Nerathis door'];
+const OFF_MENU = ['Amagasa door', 'Interstice door', 'Nerathis door'];
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,

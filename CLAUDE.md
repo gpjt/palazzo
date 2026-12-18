@@ -24,6 +24,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `static`, and `docs/DESIGN.md` ("The views through the doors") says
   how the doors use them. A door whose picture has not come shows only
   mist: the place must start and work without them.
+- The three doors lead to Amagasa Street, the Interstice and
+  Nerathis. The one in the tempietto led to Hainmoor until 18
+  December 2026, when Giles had it given to the Interstice (the hub:
+  decision 31 in `world-wide-wad`'s design note); its place is
+  "Interstice door", and "Hainmoor door" is gone (`docs/DESIGN.md`,
+  "The door to the Interstice").
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

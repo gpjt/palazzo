@@ -66,8 +66,9 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 - `70-grounds.js` terrace, forecourt, double stair, parterre, quay,
   tempietto
 - `75-portal.js` the three stone doorways: to Amagasa Street in the
-  archway under the stair landing, to Hainmoor in the middle of the
-  tempietto, to Nerathis at the foot of the quay's water steps. Their
+  archway under the stair landing, to the Interstice in the middle of
+  the tempietto (until 18 December 2026 that door led to Hainmoor), to
+  Nerathis at the foot of the quay's water steps. Their
   looks (one door shader, coloured for each), the links they follow
   (`PORTALS`), and the label that names the destination
 - `80-plants.js` instanced plants
@@ -103,12 +104,17 @@ custom shader, and the stock `Water` for the lake. No post-processing.
   picture of the palace that other sites show is made here.
 - **A portal names the place it leads back to** (`back` in `PORTALS`),
   and each other site's portal here asks for that place by name
-  (`#arrive=amagasa-door`, `#arrive=hainmoor-door`,
+  (`#arrive=amagasa-door`, `#arrive=interstice-door`,
   `#arrive=nerathis-door`). Those three places are left out of the
   Places menu (`OFF_MENU` in `src/90-player.js`), so that the doors are
   found by walking: decision 25 in `world-wide-wad`'s design note, 14
   December 2026. Renaming one of those three places breaks
-  the way in from another site, which no test here can see.
+  the way in from another site, which no test here can see. A name
+  the palace does not have puts the visitor on the terrace, the first
+  place (`walker.startPlace` in `90-player.js`): that is where
+  Hainmoor's portal, which asks for `hainmoor-door`, now leads, and
+  where the Interstice's door leads until it asks for
+  `interstice-door`.
 - Plants are placed from seeded random streams. Changing a seed or a
   count moves things, so run `npm run test:walk` afterwards.
 
@@ -116,8 +122,9 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 
 Each door shows the place it leads to: a small picture of that site's
 scene, because code here cannot draw another site's scene. The three
-are `portal-amagasa.jpg` (46 kB), `portal-hainmoor.jpg` (9 kB) and
-`portal-nerathis.jpg` (21 kB), in `static/pictures/`.
+are `portal-amagasa.jpg` (46 kB), `portal-interstice.jpg` (78 kB: a
+pen drawing, all fine lines, which does not pack down as the others
+do) and `portal-nerathis.jpg` (21 kB), in `static/pictures/`.
 
 **They are files beside the page, since 17 December 2026** (decision 30
 in `world-wide-wad`'s design note; wwwad-core's `docs/STATIC.md` is the
@@ -166,15 +173,18 @@ run again since.
 
   and copy its `shots/portal_view.jpg` over
   `static/pictures/portal-amagasa.jpg` here.
-- The moor, in `gpjt/hainmoor` (it was made here before the moor had a
-  repository of its own, 13 December 2026):
+- The Interstice, in `gpjt/interstice` (made on 18 December 2026 at
+  its commit `207d87f`, in a copy of that repository, so as to leave
+  nothing behind in a repository another session keeps):
 
   ```
-  npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
+  npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"place":4,"pitch":7,"fov":44,"t":3}]}'
   ```
 
-  and copy its `shots/portal_view.jpg` over
-  `static/pictures/portal-hainmoor.jpg` here.
+  (`npm run shot` builds first there) and copy its
+  `shots/portal_view.jpg` over `static/pictures/portal-interstice.jpg`
+  here. Place 4 there is "Palazzo door", just inside its door to the
+  palace: the picture is what a visitor sees on stepping through.
 - Nerathis, in `gpjt/nerathis`:
 
   ```
@@ -193,6 +203,36 @@ by walking:
 ```
 npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"intro":0,"fov":40}]}'
 ```
+
+## The door to the Interstice
+
+On 18 December 2026 the door in the tempietto, which had led to
+Hainmoor, was given to the Interstice (`gpjt/interstice`; decision 31
+in `world-wide-wad`'s design note): the project's hub, a tower with a
+door to every site, so that a site with one portal, to it, is joined
+to all the rest. Giles chose to replace the moor's door and not to
+add a fourth. The way from the palace to Hainmoor is now through the
+Interstice.
+
+- **The door is where it was and as it was built**: the same
+  surround, sill and tablet in the middle of the tempietto, walked
+  into from either side. No geometry and no collider changed, and the
+  walking routes pass as recorded.
+- **What changed to the eye:** the tablet reads INTERSTICE; the door's
+  two colours are those of paper and of ink, where the moor's were
+  silver and grey-green; through it is a pen drawing; and the moor's
+  fog no longer lies on the temple floor.
+- **The place by it is "Interstice door"**, where "Hainmoor door"
+  was: the same spot, facing the garden, left out of the Places menu.
+  `place.json` has it. "Hainmoor door" is gone.
+- **It asks the Interstice for `palazzo-door`**, the place there that
+  is just inside its door to the palace.
+- **The other ends.** The Interstice's door to the palace asks for
+  "Terrace" as built: changing it to ask for `interstice-door` is for
+  that site's repository. Hainmoor still has a gate to the palace,
+  which asks for `hainmoor-door`; its visitors now arrive on the
+  terrace. What becomes of that gate is settled when Hainmoor gets
+  its own portal to the Interstice.
 
 ## What has and has not been checked
 
@@ -242,6 +282,17 @@ npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0
   deployed: the page built now differs from the one on the web only in
   comments and in what a function that tests call reports.
 
+- The door to the Interstice (18 December 2026), in headless
+  Chromium only, at wwwad-core `73d34c3`. The whole suite passes,
+  with the door under its new name in the doors' two specs and in the
+  shared portal test. All 29 walking routes pass as recorded; nothing
+  was re-recorded. The door was looked at from the garden side, from
+  the lake side, from across the quay, and without its picture (a
+  plain sheet the colour of weak ink, with its lights); and the view
+  from "Tempietto" and from where a visitor arrives.
+  **Not checked:** the real way through, which needs this deployed; a
+  phone in the hand.
+
 ## Done since the move
 
 1. This repository's build deployed in place of the one from
@@ -256,3 +307,5 @@ npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0
    reports the site right on a desktop and on a phone, and from another
    machine the page and all three pictures are those of this
    repository (`docs/DEPLOY.md` has the record).
+4. The tempietto's door given to the Interstice, where it had led to
+   Hainmoor (18 December 2026): "The door to the Interstice", above.

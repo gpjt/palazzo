@@ -17,7 +17,9 @@ existed; it was then kept in that repository and deployed from there at
 `palazzo.gpjt.dev` on 10 December 2026. On 13 December 2026 it was moved
 here, with its history, and rebuilt on wwwad-core and wwwad-walk; the
 place itself is unchanged. Three portals lead out, to Amagasa Street,
-Hainmoor and Nerathis, and each of those has a portal here. See
+Nerathis and the Interstice, the tower with a door to every site, and
+each of those has a portal here; so has Hainmoor, which is now reached
+through the Interstice. See
 `docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
 deployed, at `palazzo.gpjt.dev`.
 

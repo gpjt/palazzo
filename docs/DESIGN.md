@@ -223,10 +223,12 @@ npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0
   lights and nothing else, and nothing in the page fails.
   wwwad-core's real server, run here, sent each picture as the file
   is. **Not
-  checked:** any of it on a real phone or desktop; nginx sending this
-  site's pictures, which is how `docs/DEPLOY.md` has them deployed
-  (nginx doing so was tried on Amagasa Street the same day); the page
-  opened from disk.
+  checked:** the page opened from disk.
+- The same, deployed (18 December 2026), with nginx sending the
+  pictures: Giles reports that the site is right on a desktop and on a
+  phone. From another machine, the public page is the one built from
+  this repository and each picture comes as the file here, sent by
+  nginx.
 
 ## Done since the move
 
@@ -238,4 +240,7 @@ npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0
 3. The views through the doors moved out of the page into
    `static/pictures/` (17 December 2026): decision 30 in
    `world-wide-wad`'s design note. With it the site moved to
-   wwwad-core `d974173`. Built and tested; not yet deployed.
+   wwwad-core `d974173`. Deployed on 18 December 2026 with nginx sending the pictures: Giles
+   reports the site right on a desktop and on a phone, and from another
+   machine the page and all three pictures are those of this
+   repository (`docs/DEPLOY.md` has the record).

@@ -6,8 +6,11 @@
 // to Hainmoor; one stands in the lake at the foot of the quay's water steps,
 // half under, and leads to Nerathis: one wades down the steps and through it.
 // Each is a plain stone surround, and in it, through a slow mist,
-// the other place: a small picture of that scene, built into the page (see
-// build.mjs). Light runs round the edge of the door, and motes of it drift up.
+// the other place: a small picture of that scene. The pictures are files beside
+// the page, in static/pictures (docs/DESIGN.md says where each comes from): each
+// is asked for as its door is made, and until it has come the door shows only
+// mist. It stays so if the picture never comes.
+// Light runs round the edge of the door, and motes of it drift up.
 // The street's is gold and violet. The moor's is silver, and its fog lies on
 // the temple floor. The sea's is the green of shallow water.
 //
@@ -29,8 +32,10 @@ const PORTALS = [
 ];
 
 const portalClock = { value: 0 };
-// The door itself: the other place through mist, light running round its edge, a star here and there. o: { a, b: its two colours, gain, mist, both: seen from both sides }
-function doorSheet(picture, PW, PH, r, spring, o) {
+// The door itself: the other place through mist, light running round its edge, a star here and there. key says which place: its
+// picture is portal-<key>.jpg in static/pictures. o: { a, b: its two colours, gain, mist, both: seen from both sides }
+const DOOR_SHEET = {};       // each door's material by key, kept for the tests, which ask whether each door has its picture
+function doorSheet(key, PW, PH, r, spring, o) {
   const mat = new THREE.ShaderMaterial({
     uniforms: { uTime: portalClock, uPic: { value: null }, uHas: { value: 0 }, uSize: { value: new THREE.Vector2(PW, PH) }, uDoor: { value: new THREE.Vector2(r, spring) },
       uA: { value: new THREE.Vector3(...o.a) }, uB: { value: new THREE.Vector3(...o.b) }, uGain: { value: o.gain }, uMist: { value: o.mist } },
@@ -68,8 +73,14 @@ function doorSheet(picture, PW, PH, r, spring, o) {
         #include <colorspace_fragment>
       }`,
   });
-  const pic = new THREE.TextureLoader().load(picture, () => { mat.uniforms.uHas.value = 1; });
-  pic.colorSpace = THREE.SRGBColorSpace; mat.uniforms.uPic.value = pic;
+  // The view through it. wwwadStatic (wwwad-core) gives the picture's address from the name place.json gives its folder. The
+  // picture is asked for now and shown when it comes (uHas); a picture that never comes is no error, and the door works without.
+  const address = wwwadStatic('pictures', 'portal-' + key + '.jpg');
+  arriving.push(new Promise((settled) => {
+    const pic = new THREE.TextureLoader().load(address, () => { mat.uniforms.uHas.value = 1; settled(true); }, undefined, () => settled(false));
+    pic.colorSpace = THREE.SRGBColorSpace; mat.uniforms.uPic.value = pic;
+  }));
+  DOOR_SHEET[key] = mat;
   return mat;
 }
 // Motes of light that rise by a door and wander off. spots: n of [x, z] where each starts; rise: how high they climb.
@@ -117,7 +128,7 @@ function buildSeaDoor() {
   slab('stone', x - 0.78, x + 0.78, y + h + 0.2, y + h + 0.56, z - 0.06, z + 0.06, { d: true });
   const text = std({ map: doorTablet('NERATHIS'), roughness: 0.9 });
   for (const s of [-1, 1]) { const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.3).rotateY(s < 0 ? PI : 0).translate(x, y + h + 0.38, z + s * 0.065), text); plate.layers.set(1); scene.add(plate); }
-  const mat = doorSheet(PICTURE_NERATHIS, PW, PH, r, spring, { a: [0.78, 1.0, 0.9], b: [0.16, 0.72, 0.78], gain: 1.15, mist: 0.45, both: true });
+  const mat = doorSheet('nerathis', PW, PH, r, spring, { a: [0.78, 1.0, 0.9], b: [0.16, 0.72, 0.78], gain: 1.15, mist: 0.45, both: true });
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH).rotateY(PI).translate(x, y + PH / 2, z), mat); sheet.layers.set(1); sheet.renderOrder = 2; scene.add(sheet);       // faces the way down from the quay
   const spots = []; for (let i = 0; i < 40; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; spots.push([x + (a - 0.5) * 2.4, z + (b - 0.5) * 2.2]); }
   doorMotes(spots, 0, 2.6, [0.6, 1.0, 0.9]);                // they rise from the water
@@ -128,7 +139,7 @@ function buildStreetDoor() {
   for (const s of [-1, 1]) slab('stone', x + s * r - (s < 0 ? 0.17 : 0), x + s * r + (s > 0 ? 0.17 : 0), y, y + spring, back, back + 0.13, { d: true });
   addGeo('stone', new THREE.TorusGeometry(r + 0.085, 0.085, 6, 22, PI).scale(1, 1, 0.76).translate(x, y + spring, back + 0.065), { d: true });
   slab('stone', x - r - 0.3, x + r + 0.3, y, y + 0.07, back, back + 0.42, { d: true });
-  const mat = doorSheet(PICTURE_AMAGASA, PW, PH, r, spring, { a: [1.0, 0.8, 0.45], b: [0.55, 0.42, 0.95], gain: 1.7, mist: 0.58 });
+  const mat = doorSheet('amagasa', PW, PH, r, spring, { a: [1.0, 0.8, 0.45], b: [0.55, 0.42, 0.95], gain: 1.7, mist: 0.58 });
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH).translate(x, y + PH / 2, back + 0.02), mat); sheet.layers.set(1); sheet.renderOrder = 2; scene.add(sheet);
   const spots = []; for (let i = 0; i < 70; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; spots.push([x + (a - 0.5) * 2.7, back + 0.15 + b * b * 3.4]); }       // through the archway and out of it
   doorMotes(spots, y, 3.5, [1.0, 0.82, 0.5]);
@@ -144,7 +155,7 @@ function buildMoorDoor() {
   slab('stone', x - 0.78, x + 0.78, y + h + 0.2, y + h + 0.56, z - 0.06, z + 0.06, { d: true });
   const text = std({ map: doorTablet('HAINMOOR'), roughness: 0.9 });
   for (const s of [-1, 1]) { const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.3).rotateY(s < 0 ? PI : 0).translate(x, y + h + 0.38, z + s * 0.065), text); plate.layers.set(1); scene.add(plate); }
-  const mat = doorSheet(PICTURE_HAINMOOR, PW, PH, r, spring, { a: [0.86, 0.9, 0.88], b: [0.5, 0.62, 0.58], gain: 1.15, mist: 0.5, both: true });
+  const mat = doorSheet('hainmoor', PW, PH, r, spring, { a: [0.86, 0.9, 0.88], b: [0.5, 0.62, 0.58], gain: 1.15, mist: 0.5, both: true });
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH).rotateY(PI).translate(x, y + PH / 2, z), mat); sheet.layers.set(1); sheet.renderOrder = 2; scene.add(sheet);       // faces the way in from the garden
   const spots = []; for (let i = 0; i < 44; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; spots.push([x + (a - 0.5) * 2.2, z + (b - 0.5) * 2.6]); }
   doorMotes(spots, y, 3.0, [0.8, 0.86, 0.84]);

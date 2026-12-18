@@ -97,11 +97,10 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 - **Phones get a lighter tier** (`Q`): smaller shadow map and
   reflection, coarser terrain, fewer trees. The frame loop also lowers
   the resolution when frames are slow.
-- **The portal pictures are renderings of the other sites' scenes**
-  (`build.mjs` says where each comes from and how it is remade). The
-  picture of the palace that other sites show is made here, with the
-  overview camera (`walker.mode === 'intro'`), which nobody reaches by
-  walking.
+- **The portal pictures are renderings of the other sites' scenes**,
+  kept as files beside the page: "The views through the doors", below,
+  says how the doors use them and how each is remade, and how the
+  picture of the palace that other sites show is made here.
 - **A portal names the place it leads back to** (`back` in `PORTALS`),
   and each other site's portal here asks for that place by name
   (`#arrive=amagasa-door`, `#arrive=hainmoor-door`,
@@ -112,6 +111,88 @@ custom shader, and the stock `Water` for the lake. No post-processing.
   the way in from another site, which no test here can see.
 - Plants are placed from seeded random streams. Changing a seed or a
   count moves things, so run `npm run test:walk` afterwards.
+
+## The views through the doors
+
+Each door shows the place it leads to: a small picture of that site's
+scene, because code here cannot draw another site's scene. The three
+are `portal-amagasa.jpg` (46 kB), `portal-hainmoor.jpg` (9 kB) and
+`portal-nerathis.jpg` (21 kB), in `static/pictures/`.
+
+**They are files beside the page, since 17 December 2026** (decision 30
+in `world-wide-wad`'s design note; wwwad-core's `docs/STATIC.md` is the
+account of such files). Until then the build wrote them into the page
+as text, and the page was 316 kB; it is now 218 kB. `place.json` lists
+the folder under `static`, with the name `pictures` and the address
+`/static/pictures/`. The build writes that name and address into the
+page (`build.mjs`), and `75-portal.js` asks for each picture by name
+(`wwwadStatic('pictures', ...)`) as it makes the door. The doors
+themselves are drawn exactly as before. Amagasa Street made the same
+move first, the same day; its design note has the fuller account.
+
+- **A door does not wait for its picture.** The place starts without
+  them. Until a picture has come, and for good if it never does, the door shows only its mist
+  (`uHas` in the shader), and the door leads there all the same.
+- **Everything in `static/pictures/` is public**, sent to anyone who
+  asks. Put nothing there that is not meant to be published.
+- **A picture's name is in two places**: the file's own, and
+  `75-portal.js`. A name that matches no file fails `npm test`: the shared
+  tools count a file the page asked for and did not get as a failure.
+- **Opened from disk, with no server, the doors have no pictures.** A
+  browser will not give a page opened from disk a picture to draw a 3D
+  scene with. The place is otherwise the same. Giles, 17 December
+  2026: opening the page from a file is an edge case that need not be
+  supported, there being no other people and no sign-in that way
+  either.
+- **The tests' hooks.** `__dbg.loaded()` settles when every picture has
+  come or been given up, and says which came; `__dbg.doors()` says which
+  doors are showing theirs. `test/doors.json` requires all three and
+  pictures each door; `test/doors-without.json` has the tools withhold
+  the files, requires none, and takes the same pictures
+  (`npm run test:pictures`).
+- **Who sends them** is a matter for whoever deploys: the site's own
+  server by default, and nginx as `docs/DEPLOY.md` has it.
+
+**Where each picture comes from.** Each is rendered from the other
+site's scene, in that site's repository, and copied here. These are the
+commands as they were recorded when each was made; they have not been
+run again since.
+
+- The street, in `gpjt/amagasa`:
+
+  ```
+  npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
+  ```
+
+  and copy its `shots/portal_view.jpg` over
+  `static/pictures/portal-amagasa.jpg` here.
+- The moor, in `gpjt/hainmoor` (it was made here before the moor had a
+  repository of its own, 13 December 2026):
+
+  ```
+  npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[-0.5,27],"yaw":0,"pitch":8}]}'
+  ```
+
+  and copy its `shots/portal_view.jpg` over
+  `static/pictures/portal-hainmoor.jpg` here.
+- Nerathis, in `gpjt/nerathis`:
+
+  ```
+  node test/shot.cjs '{"out":"portal-view.jpg","w":328,"h":400,"at":[0,5.2,27],"yaw":0,"pitch":3,"t":3}'
+  ```
+
+  and copy its `shots/portal-view.jpg` over
+  `static/pictures/portal-nerathis.jpg` here.
+
+A replaced picture needs no build: the page holds only its name.
+
+**The picture of the palace that other sites show** is made here, with
+the overview camera (`walker.mode === 'intro'`), which nobody reaches
+by walking:
+
+```
+npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"intro":0,"fov":40}]}'
+```
 
 ## What has and has not been checked
 
@@ -132,6 +213,20 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 - Deployed from this repository: Giles confirmed on 14 December 2026
   that he had swapped the services by `docs/DEPLOY.md` and tested it.
   What he looked at, and on which devices, is not recorded.
+- The doors' pictures as files (17 December 2026), in headless Chromium
+  only, at wwwad-core `d974173`. The whole suite passes, with two new
+  specs for the doors and a new check, from the shared tools, that the
+  place starts with every static file withheld. Pictures of the three
+  doors and of the terrace from the source as it was and as it is are
+  the same in every pixel (900 by 600). The street's door was looked
+  at with its picture and without: without, it shows its mist and its
+  lights and nothing else, and nothing in the page fails.
+  wwwad-core's real server, run here, sent each picture as the file
+  is. **Not
+  checked:** any of it on a real phone or desktop; nginx sending this
+  site's pictures, which is how `docs/DEPLOY.md` has them deployed
+  (nginx doing so was tried on Amagasa Street the same day); the page
+  opened from disk.
 
 ## Done since the move
 
@@ -140,3 +235,7 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 2. The palace removed from `world-wide-wad` (14 December 2026). The
    street's portal test there now uses a stand-in for this site: each
    side is tested alone.
+3. The views through the doors moved out of the page into
+   `static/pictures/` (17 December 2026): decision 30 in
+   `world-wide-wad`'s design note. With it the site moved to
+   wwwad-core `d974173`. Built and tested; not yet deployed.

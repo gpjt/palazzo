@@ -18,6 +18,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `build.mjs` joins wwwad-core's client files, wwwad-walk and the scene
   into `dist/index.html`. `place.json` is what the server is told about
   the place. `npm run serve` runs wwwad-core's server (its `scripts/serve.cjs`).
+- `static/pictures/`: the views through the three doors. They are files
+  served beside the page, not part of it (since 17 December 2026;
+  wwwad-core's `docs/STATIC.md`). `place.json` lists the folder under
+  `static`, and `docs/DESIGN.md` ("The views through the doors") says
+  how the doors use them. A door whose picture has not come shows only
+  mist: the place must start and work without them.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.
@@ -46,7 +52,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:presence, test:portal
+npm test            # check, then test:page, test:walk, test:pictures, test:presence, test:portal
 npm run serve       # http://127.0.0.1:8766/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```
@@ -86,9 +92,10 @@ walk.json`. Never re-record just to make a failure go away.
   raised with Giles first.
 - No real brands, people or copied artwork. At present, textures
   are painted in code; a picture of our own (a photograph Giles took,
-  say) may be used where it is the better way (decision 17). The three pictures in `src/` are the views through the
-  portals, rendered from the other sites' own scenes; `build.mjs` says
-  how each is remade.
+  say) may be used where it is the better way (decision 17). The three
+  pictures in `static/pictures/` are the views through the portals,
+  rendered from the other sites' own scenes; `docs/DESIGN.md` says how
+  each is remade.
 - One required runtime dependency: three.js 0.185.1 from jsDelivr. The
   web fonts (Bodoni Moda and Figtree, from Google Fonts) are
   optional: the page must work and look acceptable without them.

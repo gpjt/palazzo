@@ -138,6 +138,8 @@ function installDebug() {                                  // hooks for the head
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
+    loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
+    doors: () => Object.fromEntries(Object.entries(DOOR_SHEET).map(([key, mat]) => [key, mat.uniforms.uHas.value === 1])),       // which doors are showing their pictures
     passTris() { water.visible = false; renderer.render(scene, camera); const main = renderer.info.render.triangles, calls = renderer.info.render.calls; water.visible = true; return { main, calls }; },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt, drawVisitors: (list) => drawVisitors(list),

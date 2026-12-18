@@ -8,6 +8,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // ---------------------------------------------------------------------------
 
 const TEST = window.__PALAZZO_TEST__ || null;       // set only by the headless test harness
+// Files that arrive after the page: the views through the doors (75-portal.js), which are pictures served beside it. One
+// promise a file, settled when the file has come or been given up; none ever fails. The tool that takes pictures waits for
+// them all (__dbg.loaded in 90-player.js), so that a picture shows the same thing each time.
+const arriving = [];
 const canvas = document.getElementById('view');
 const TOUCH = matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;

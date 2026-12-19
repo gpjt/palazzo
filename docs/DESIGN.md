@@ -204,6 +204,17 @@ by walking:
 npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"intro":0,"fov":40}]}'
 ```
 
+Nerathis shows a wider one (since 18 December 2026, when its portal to
+the palace moved to the opening of its tower at the waterline), made
+the same way:
+
+```
+npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view_wide.jpg","ui":0,"intro":0,"fov":40}]}'
+```
+
+Nerathis's design note says why the height of the lake's edge in that
+picture matters there.
+
 ## The door to the Interstice
 
 On 18 December 2026 the door in the tempietto, which had led to

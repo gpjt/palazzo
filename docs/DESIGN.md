@@ -381,3 +381,12 @@ screen reader.
    repository (`docs/DEPLOY.md` has the record).
 4. The tempietto's door given to the Interstice, where it had led to
    Hainmoor (18 December 2026): "The door to the Interstice", above.
+5. Voice chat and the pictures on the buttons (22 December 2026):
+   "Voice chat", above.
+6. The walking hint lifted on a screen narrower than 700 px (22
+   December 2026; `src/page.html`, `bottom: 126px`), where the chat's
+   newest lines used to lie across it on a phone. Found by the agent
+   that keeps Hainmoor, in that site, and the same in every site with
+   the hint at the bottom; Giles thought it worth curing. Looked at in
+   the voice test's phone picture: the hint is clear of the line
+   "One other person is here." Not yet deployed.

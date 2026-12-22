@@ -57,7 +57,7 @@ const net = wwwadVisitors({
   dress(v, n) { v.coat = COATS[n % COATS.length]; },
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',
-    onOpen() { keys.clear(); closePlaces(); if (document.pointerLockElement) document.exitPointerLock(); },      // stop walking and free the mouse while typing
+    onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
     onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); } },                                      // and hand the keys back to walking afterwards
   onJoin() { standAside(); },
   onStatus() { walker.refreshHint(); },                    // while there is a server, the hint says how to chat

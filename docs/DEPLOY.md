@@ -47,6 +47,14 @@ the slider reads as it did, and what a browser remembered is kept.
 The walking hint on a phone (6 in that list) goes out with it.
 Deployed by Giles on 22 December 2026.
 
+**A click no longer takes hold of the mouse; moved to `wwwad-walk`
+`ebac33f`** (22 December 2026, last; `docs/DESIGN.md`, "Done since
+the move", 8). It goes out by "Updating", the whole of it, since
+`package.json` changes. Only the page is different. Worth a look
+after, on a desktop: a click on the view does nothing but give it
+the keyboard, a drag looks around, and the hint says nothing of
+holding the view. Not yet deployed.
+
 ## What it is
 
 | | |

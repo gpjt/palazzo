@@ -410,3 +410,16 @@ screen reader.
    "Palazz" shows beside it. It was so before; the picture is new.
    Put to Giles, who chose to leave it as it is (22 December 2026).
    Deployed by Giles on 22 December 2026.
+8. **A click on the view no longer takes hold of the mouse** (22
+   December 2026, at Giles's word: "It's never helpful, I've only
+   ever engaged it accidentally"). It was the walking library's
+   doing: a plain click asked the browser for pointer lock, and the
+   mouse then looked around with no button held until Escape. Now
+   the mouse looks around only while a button is held. Moved to
+   wwwad-walk `ebac33f` for it; core is as it was. The hint loses
+   "(or click to hold the view)". In `src/`, two calls that let
+   the mouse go, on leaving by a portal (`75-portal.js`) and on
+   opening the chat (`85-visitors.js`), came out: nothing holds it.
+   The whole suite passes on the new pin; the walking library's
+   test of the published page now checks that a click does not take
+   the mouse. Not yet deployed.

@@ -32,7 +32,10 @@ to `a73b154`. Nothing in nginx's file or the settings changes:
 Amagasa Street and Nerathis have run voice behind this machine's
 nginx with nothing added for it, and this site's nginx file is the
 same as theirs but for its names. "Voice", below, says what to look
-for. Not yet deployed.
+for. Giles deployed it on 22 December 2026 and set the reverb by ear
+in the sound menu. Those numbers were then written into the page
+(`tune` in `src/87-sound.js`): only the page changes, so they go out
+with `git pull` and the build line, and no restart.
 
 ## What it is
 

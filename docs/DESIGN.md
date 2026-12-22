@@ -281,10 +281,16 @@ with its comments turned to the palace), the two empty elements in
 terrace. The palace makes no sound, so the loudspeaker is voices
 alone and only someone who has joined in sees it or the microphone.
 
-**Not Giles's yet, and his to set:** the radius (twelve metres is the
-template's and the street's), and the reverb, for which there is no
-`tune`: the palace sounds as the shared code does by default, on the
-terrace and in the great hall alike. Nobody has listened to it here.
+**The reverb is Giles's, set by ear** on the deployed palace on 22
+December 2026, the day it went out, and given as what the sound
+menu's "Copy settings as JSON" copied: amount 0.15, length 0.9 s,
+brightness 8100 Hz, starting after 20 ms, fading with distance as the
+voice does (1). Beside the shared code's own numbers that is less of
+it, shorter and a good deal brighter, and it no longer carries
+further than the voice. It is `tune` in `src/87-sound.js`. The far
+ear he left as it was. It is one sound for the whole place, the
+terrace and the great hall alike. The radius is still the twelve
+metres it was given: he has not said whether that is right.
 
 **The buttons.** Places and Full screen were buttons of words. They
 are round pictures now, as in the street and Nerathis, drawn by

@@ -44,9 +44,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   turned on only by the visitor's own press, in this visit**: never
   from memory, a link, or code here. Nothing a microphone picks up is
   kept or logged. How the controls behave is core's and was designed
-  with Giles: change it only at his word, and there. The radius and
-  the reverb's numbers are his to set by ear; there is no `tune` yet,
-  so the reverb is the shared code's own. `npm run test:voice` is
+  with Giles: change it only at his word, and there. The reverb's
+  numbers (`tune` in `src/87-sound.js`) are his, set by ear on 22
+  December 2026: change them only to numbers he gives. The radius is
+  his to set too, and is still the twelve metres it began with. `npm run test:voice` is
   core's test of the join, in two browsers; it cannot hear.
   `docs/DESIGN.md`, "Voice chat", has the account.
 - **The buttons at the top are round pictures** (22 December 2026),

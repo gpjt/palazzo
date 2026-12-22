@@ -24,10 +24,11 @@ function bindSound() {
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },       // where someone else is, as they are drawn
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
-    // How the palace sounds: its reverb, and how much the far ear hears of someone to one side. There is no `tune` yet, so
-    // the shared code's own numbers are used: nobody has tuned them for the palace. Giles tunes them by ear in the sound
-    // menu, under "Advanced", presses "Copy settings as JSON", and gives what it copied: its "tune" goes here.
-    //   tune: { reverb: 0.15, reverbSeconds: 1.1, reverbBright: 2200, reverbDelayMs: 15, reverbFar: 0.25 },
+    // How the palace sounds: its reverb. Giles's numbers, set by ear on the deployed palace on 22 December 2026, in the sound
+    // menu under "Advanced", and given as what "Copy settings as JSON" copied. A little of it, short and bright, as stone
+    // answers, and fading with distance as the voice itself does. How much the far ear hears of someone to one side he left
+    // as the shared code has it, so it is not said here. Change these only to numbers he gives.
+    tune: { reverb: 0.15, reverbSeconds: 0.9, reverbBright: 8100, reverbDelayMs: 20, reverbFar: 1 },
     changed: (what) => { if (sound) sound.voiceChanged(what); },
     notice: (text) => { if (sound) sound.note(text); },
   });

@@ -34,8 +34,9 @@ nginx with nothing added for it, and this site's nginx file is the
 same as theirs but for its names. "Voice", below, says what to look
 for. Giles deployed it on 22 December 2026 and set the reverb by ear
 in the sound menu. Those numbers were then written into the page
-(`tune` in `src/87-sound.js`): only the page changes, so they go out
-with `git pull` and the build line, and no restart.
+(`tune` in `src/87-sound.js`), and he put that out the same day with
+`git pull` and the build line, no restart, since only the page
+changed.
 
 ## What it is
 

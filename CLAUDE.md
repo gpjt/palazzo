@@ -47,7 +47,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   with Giles: change it only at his word, and there. The reverb's
   numbers (`tune` in `src/87-sound.js`) are his, set by ear on 22
   December 2026: change them only to numbers he gives. The radius is
-  his to set too, and is still the twelve metres it began with. `npm run test:voice` is
+  his to set too: twelve metres, right "for now", he says. `npm run test:voice` is
   core's test of the join, in two browsers; it cannot hear.
   `docs/DESIGN.md`, "Voice chat", has the account.
 - **The buttons at the top are round pictures** (22 December 2026),

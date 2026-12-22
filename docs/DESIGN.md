@@ -289,8 +289,8 @@ voice does (1). Beside the shared code's own numbers that is less of
 it, shorter and a good deal brighter, and it no longer carries
 further than the voice. It is `tune` in `src/87-sound.js`. The far
 ear he left as it was. It is one sound for the whole place, the
-terrace and the great hall alike. The radius is still the twelve
-metres it was given: he has not said whether that is right.
+terrace and the great hall alike. The radius is the twelve metres it
+was given, which he thinks right "for now. We might tweak."
 
 **The buttons.** Places and Full screen were buttons of words. They
 are round pictures now, as in the street and Nerathis, drawn by

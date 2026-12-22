@@ -2,6 +2,7 @@
   "name": "The Palazzo",
   "bounds": {"min": [-160, -10, -130], "max": [160, 80, 170]},
   "max_speed": 5.6,
+  "voice": {"radius": 12},
   "arrivals": [
     {"name": "Terrace", "p": [0, 7, 3.5], "yaw": 152},
     {"name": "Loggia", "p": [0, 7.6, -12.8], "yaw": 180},

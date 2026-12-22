@@ -30,6 +30,30 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   decision 31 in `world-wide-wad`'s design note); its place is
   "Interstice door", and "Hainmoor door" is gone (`docs/DESIGN.md`,
   "The door to the Interstice").
+- **Voice chat** (22 December 2026): people who have joined in can
+  talk, each voice quieter with distance and from the side its
+  speaker is on. It is wwwad-core's shared code
+  (`node_modules/wwwad-core/docs/VOICE.md` is the guide), added here
+  by the site template's written steps, as a trial of them.
+  `place.json` turns it on (`"voice": {"radius": 12}`);
+  `src/87-sound.js` tells the shared code where people are and which
+  way is the visitor's right; `src/page.html` gives the sound
+  controls two empty elements, `#sound` and `#soundBox`. The palace
+  makes no sound of its own, so the loudspeaker is voices alone and
+  is shown only to someone who has joined in. **The microphone is
+  turned on only by the visitor's own press, in this visit**: never
+  from memory, a link, or code here. Nothing a microphone picks up is
+  kept or logged. How the controls behave is core's and was designed
+  with Giles: change it only at his word, and there. The radius and
+  the reverb's numbers are his to set by ear; there is no `tune` yet,
+  so the reverb is the shared code's own. `npm run test:voice` is
+  core's test of the join, in two browsers; it cannot hear.
+  `docs/DESIGN.md`, "Voice chat", has the account.
+- **The buttons at the top are round pictures** (22 December 2026),
+  where Places and Full screen were words: the two are still this
+  page's buttons, worked by the walking library, and are given their
+  pictures by `wwwadIcon` in `src/90-player.js` (wwwad-core's
+  `wwwad-icons.js`).
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.
@@ -37,7 +61,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   about this site (its name, its test flag, where to stand, its
   portals); `walk.json` are its walking routes.
   The tools themselves are in `node_modules`: wwwad-core's `test/tools/`
-  (`prod`, `fail`, `shot`) and wwwad-walk's (`prod`, `live`, `presence`,
+  (`prod`, `fail`, `shot`, `voice`) and wwwad-walk's (`prod`, `live`, `presence`,
   `portal`), each with a `docs/TESTING.md` beside it that says what they
   need of the page. Until 14 December 2026 this repository had its own
   copies. A fix to a tool is made in its library, and this site pinned
@@ -58,7 +82,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:presence, test:portal
+npm test            # check, then test:page, test:walk, test:pictures, test:presence, test:portal, test:voice
 npm run serve       # http://127.0.0.1:8766/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```

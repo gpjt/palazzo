@@ -74,9 +74,12 @@ custom shader, and the stock `Water` for the lake. No post-processing.
 - `80-plants.js` instanced plants
 - `85-visitors.js` how other people look, and what core's visitors code
   needs to know about the palace
+- `87-sound.js` what core's voice chat and sound controls need to know
+  about the palace ("Voice chat", below)
 - `90-player.js` the places, what wwwad-walk needs to know about the
-  palace (its ground rule), then the frame loop, the resolution tuner,
-  start-up and the tests' hooks
+  palace (its ground rule), the pictures on the Places and Full
+  screen buttons, then the frame loop, the resolution tuner, start-up
+  and the tests' hooks
 - `test/smoke.html` a small page left from when the scene was first
   made, which no test uses
 
@@ -245,6 +248,49 @@ Interstice.
   terrace. What becomes of that gate is settled when Hainmoor gets
   its own portal to the Interstice.
 
+## Voice chat
+
+Added on 22 December 2026. People who have joined in can talk: each
+hears the others within twelve metres, quieter with distance and from
+the side they are on. All of it is wwwad-core's shared code, which
+began in Amagasa Street and went through Nerathis before it was
+shared (`node_modules/wwwad-core/docs/VOICE.md`; the street's
+`docs/DESIGN.md` has how the controls came to behave as they do).
+
+**It was added by the site template's written steps** (its
+`CHANGES.md`, 22 December 2026, "What to do in an earlier copy"), as
+a trial of them: the palace was not made from the template, but is
+laid out as it is. The steps were followed in order, and what they
+left out was written back into the template:
+
+- The row of buttons is wider (five for someone who has joined in),
+  and the palace's title ran under it on a phone. The title now moves
+  down below 440 px, where it did below 380.
+- Core's voice test gave a page thirty seconds to leave for sign-in.
+  Two software-rendered copies of the palace took longer, and the
+  test stopped there. It gives two minutes now (core `a73b154`).
+- The voice test needs the same thinned-out scene as the presence
+  test (`voice` in `test/site.cjs` has the same `cfg`).
+
+Nothing else was needed beyond what the steps say.
+
+**What is the palace's own:** `src/87-sound.js` (the template's file,
+with its comments turned to the palace), the two empty elements in
+`src/page.html`, `"voice": {"radius": 12}` in `place.json`, and the
+`voice` entry in `test/site.cjs`, which stands the two on the
+terrace. The palace makes no sound, so the loudspeaker is voices
+alone and only someone who has joined in sees it or the microphone.
+
+**Not Giles's yet, and his to set:** the radius (twelve metres is the
+template's and the street's), and the reverb, for which there is no
+`tune`: the palace sounds as the shared code does by default, on the
+terrace and in the great hall alike. Nobody has listened to it here.
+
+**The buttons.** Places and Full screen were buttons of words. They
+are round pictures now, as in the street and Nerathis, drawn by
+core's `wwwad-icons.js`; the words are still their names for a
+screen reader.
+
 ## What has and has not been checked
 
 - Since the move, in headless Chromium only (13 December 2026): the page
@@ -303,6 +349,15 @@ Interstice.
   from "Tempietto" and from where a visitor arrives.
   **Not checked:** the real way through, which needs this deployed; a
   phone in the hand.
+
+- Voice chat and the pictures on the buttons (22 December 2026), in
+  headless Chromium only: core's voice test passes here (two browsers,
+  one with a sound file for a microphone: a voice gets from one page
+  to the other, is played, and comes from the correct side); every other
+  test still passes; the pictures the voice test takes were looked
+  at, a desktop with the menu open and a phone. **Not checked:**
+  anything by ear, a real microphone, a real phone. That needs the
+  deployed site and two people.
 
 ## Done since the move
 

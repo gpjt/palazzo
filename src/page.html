@@ -63,9 +63,13 @@ body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var
 body[data-mode="walk"] .hud { display: flex; }
 #mark { top: 14px; left: 16px; font: italic 500 1.25rem/1 var(--display); text-shadow: 0 1px 12px rgba(4, 20, 26, 0.6); pointer-events: none; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
-@media (max-width: 380px) { #mark { top: 56px; } } /* on a narrow screen the title drops below the buttons */
+@media (max-width: 440px) { #mark { top: 56px; } } /* on a narrow screen the title drops below the buttons, which are five for someone who has joined in: about 235 px */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--lemon); }
+/* The buttons at the top are round pictures: a loudspeaker with an arrow beside it and a microphone (the sound controls, made
+   in #sound by wwwad-core's wwwad-sound.js, with their notice and menu in #soundBox), then Places and Full screen, which are
+   this page's own and are given their pictures by wwwad-core's wwwad-icons.js (src/90-player.js). Only while walking. */
+body:not([data-mode="walk"]) #soundBox { display: none; }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js, from the wwwad-walk repository. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 /* Other visitors' names, placed over their heads by the script. */
@@ -81,9 +85,11 @@ body:not([data-mode="walk"]) #door { display: none; }
 </style>
 <div id="mark" class="hud ui">Palazzo Lariano</div>
 <div id="tools" class="hud ui">
+  <span id="sound"></span>
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
   <button id="fsBtn" class="chip" type="button">Full screen</button>
 </div>
+<div id="soundBox" class="ui"></div>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="hint" class="hud ui"></div>
 <div id="door" class="ui" aria-live="polite"></div>

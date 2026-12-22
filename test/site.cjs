@@ -1,4 +1,4 @@
-// What the shared test tools need to know about this site. The tools are wwwad-core's (test/tools: prod, fail, shot) and
+// What the shared test tools need to know about this site. The tools are wwwad-core's (test/tools: prod, fail, shot, voice) and
 // wwwad-walk's (test/tools: prod, live, presence, portal); each says at its top what it reads from here.
 module.exports = {
   name: 'palazzo',                                          // the page is served to the tests at https://palazzo.test/
@@ -9,6 +9,13 @@ module.exports = {
   // Two browsers at once. The palace is thinned out (cfg) and its phone drawn at single density: two software-rendered
   // copies of all of it are too slow to test with.
   presence: { front: [0.6, -3], behind: [1.0, 1.5], third: ['the great hall', [0, -27.2]], phoneDensity: 1,
+    cfg: { q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } } },
+
+  // Voice: where the one who speaks stands, where the one who listens stands (on the terrace, four and a half metres apart,
+  // well within the radius in place.json), and the listener at that same spot turned so the speaker is square on their
+  // right, then on their left. The speaker is north of the listener: facing west (90) puts the north on the right. Thinned
+  // out as for presence, since this too is two software-rendered copies of the palace.
+  voice: { speaker: { walk: [0.6, -3] }, listener: { walk: [1.0, 1.5] }, onRight: { walk: [1.0, 1.5], yaw: 90 }, onLeft: { walk: [1.0, 1.5], yaw: 270 }, phoneDensity: 1,
     cfg: { q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } } },
 
   // Where a visitor with no link starts, and one place by the name a link would use.

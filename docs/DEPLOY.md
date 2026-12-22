@@ -24,6 +24,16 @@ them**, since 18 December 2026 (commit `1d51209`). "How the
 pictures were brought out of the page", at the end, is the record.
 "Installing" as it stands has still not been followed from nothing.
 
+**Voice chat, and pictures on the buttons, go out by "Updating"**
+(built 22 December 2026; `docs/DESIGN.md`, "Voice chat"). It needs
+the whole update with the restart, since `package.json` and
+`place.json` both change: the site moves from `wwwad-core` `73d34c3`
+to `a73b154`. Nothing in nginx's file or the settings changes:
+Amagasa Street and Nerathis have run voice behind this machine's
+nginx with nothing added for it, and this site's nginx file is the
+same as theirs but for its names. "Voice", below, says what to look
+for. Not yet deployed.
+
 ## What it is
 
 | | |
@@ -131,6 +141,53 @@ once").
    ```
    https://palazzo.gpjt.dev/auth/google/callback
    ```
+
+## Voice
+
+`place.json` turns it on (`"voice": {"radius": 12}`); wwwad-core's
+`docs/VOICE.md` is the owner's guide, with what it costs in bandwidth
+and what each setting does. To turn it off, take that entry out of
+`place.json` in the repository and update: the loudspeaker and the
+microphone go, and the server hands out no voice connections.
+
+A page that listens or speaks opens a second WebSocket, at `/voice`,
+beside the ordinary one at `/ws`. `location /` in this site's nginx
+file covers both, and how a WebSocket is passed on is set once for
+every site, so nginx needs nothing.
+
+After the restart the service's log should have a line saying that
+voice is on:
+
+```
+sudo journalctl -u palazzo -n 30 --no-pager | grep -i voice
+```
+
+It should read `voice is on: heard within 12 m, at most 4 voices to a
+listener`. Then, in two browsers signed in as two people, standing
+near each other, both joined in:
+
+1. Each has four round buttons at the top right and a fifth beside
+   the first: a loudspeaker with an arrow, a microphone with a line
+   through it, a pin (Places) and full screen. Someone who has not
+   joined in has only the pin and full screen.
+2. In both, press the loudspeaker. In one, press the microphone and
+   say yes when the browser asks. Speak: the other should hear it.
+   Use headphones on at least one if they are in the same room.
+3. Walk one of them away: the voice should fade, and be gone by
+   twelve metres.
+4. On a phone held upright, the title should sit below the buttons,
+   not under them.
+
+**If the sound and a microphone are on and nothing is heard**, open
+the browser's developer tools on the listening page, on its Network
+tab, filtered to WebSockets (`WS`), and press the loudspeaker off and
+on. There should be a second connection, to `/voice?ticket=...`, that
+stays open. If it fails or closes at once, the trouble is between the
+browser and the site's server. If it stays open, the trouble is in
+the page.
+
+Flavio, the bot on the terrace, neither hears nor speaks: the server
+sends a bot no voice.
 
 ## Bots
 

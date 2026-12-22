@@ -18,6 +18,10 @@ const PLACES = [   // name, x, z, heading (180 = out over the lake, smaller = to
 // the other end of each portal asks for its one by name, and place.json lists them all.
 const OFF_MENU = ['Amagasa door', 'Interstice door', 'Nerathis door'];
 
+// Places and Full screen are buttons of words in src/page.html. Here each is given its picture, and its words become its name
+// for a screen reader (wwwad-core's wwwad-icons.js). What they do is the walking library's.
+wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');
+
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: -2, yaw: PI },
@@ -110,7 +114,7 @@ async function main() {
   await stage('Planting', () => { flushBatches(); buildPlants(); buildVisitors(); });
   scene.updateMatrixWorld(true);
   renderer.shadowMap.needsUpdate = true;
-  walker.bind(); net.bind();
+  walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (wwwad-links.js in wwwad-core)
@@ -143,6 +147,7 @@ function installDebug() {                                  // hooks for the head
     passTris() { water.visible = false; renderer.render(scene, camera); const main = renderer.info.render.triangles, calls = renderer.info.render.calls; water.visible = true; return { main, calls }; },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt, drawVisitors: (list) => drawVisitors(list),
+    voice, sound,                                            // voice chat and the sound controls (87-sound.js), for the voice test
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }

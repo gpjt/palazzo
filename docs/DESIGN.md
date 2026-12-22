@@ -389,7 +389,7 @@ screen reader.
    that keeps Hainmoor, in that site, and the same in every site with
    the hint at the bottom; Giles thought it worth curing. Looked at in
    the voice test's phone picture: the hint is clear of the line
-   "One other person is here." Not yet deployed.
+   "One other person is here." Deployed by Giles on 22 December 2026.
 7. Moved to wwwad-core `2d7a06a` and wwwad-walk `d1e4746` (22
    December 2026), by the site template's entry for a copy that
    already has voice ("22 December 2026, later: the owner's mix" in
@@ -409,4 +409,4 @@ screen reader.
    which sits under the buttons on a narrow screen, so that
    "Palazz" shows beside it. It was so before; the picture is new.
    Put to Giles, who chose to leave it as it is (22 December 2026).
-   Not yet deployed.
+   Deployed by Giles on 22 December 2026.

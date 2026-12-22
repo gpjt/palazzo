@@ -36,7 +36,7 @@ function bindSound() {
     buttons: $('sound'), box: $('soundBox'), buttonClass: 'chip', voice,
     // A place with a sound of its own (wind, rain, a fountain) gives it to the controls here, and the loudspeaker then works
     // it and voices together, with a slider for each in the menu. `play` says whether it should be heard at all; `level` is
-    // 1 for your own mix, and anything from 0 to 2 once the visitor has moved the slider.
+    // what to multiply your own loudness by: 1 as your code makes it, and otherwise the owner's mix times the visitor's slider.
     //   background: (play, level) => { ... }, backgroundLabel: 'Wind',
     wake: () => { if (voice) voice.wake(); },
     closeOthers: closePlaces,                               // the sound menu and the Places menu open in the same corner: one at a time

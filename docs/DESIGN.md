@@ -390,3 +390,22 @@ screen reader.
    the hint at the bottom; Giles thought it worth curing. Looked at in
    the voice test's phone picture: the hint is clear of the line
    "One other person is here." Not yet deployed.
+7. Moved to wwwad-core `2d7a06a` and wwwad-walk `d1e4746` (22
+   December 2026), by the site template's entry for a copy that
+   already has voice ("22 December 2026, later: the owner's mix" in
+   its `CHANGES.md`). In that core a site can say how loud people's
+   voices are for a visitor who has touched nothing (`mix`, given to
+   `wwwadSound`; core's `docs/VOICE.md`, "How loud to make it: the
+   mix"). **The palace gives none**: it has no sound of its own, and
+   what Giles set by ear here was the reverb, which stays as `tune`
+   in `src/87-sound.js`, written out by hand. If he tunes it again
+   and gives what "Copy settings as JSON" copies, that goes in whole
+   as both. Nothing in `src/` changed but one comment. The whole
+   suite passes on the new pins, and the voice test now shows that
+   voices are played at 100% of full to a visitor who has moved no
+   slider. It also takes a picture of the phone with the sound menu
+   open (`shots/voice_phone_menu.jpg`), which was looked at: **on a
+   phone the open menu lies across most of the palace's name**,
+   which sits under the buttons on a narrow screen, so that
+   "Palazz" shows beside it. It was so before; the picture is new.
+   Left as it is, and put to Giles. Not yet deployed.

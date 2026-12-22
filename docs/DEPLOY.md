@@ -38,6 +38,15 @@ in the sound menu. Those numbers were then written into the page
 `git pull` and the build line, no restart, since only the page
 changed.
 
+**Moved to `wwwad-core` `2d7a06a` and `wwwad-walk` `d1e4746`** (22
+December 2026, later; `docs/DESIGN.md`, "Done since the move", 7). It
+goes out by "Updating", the whole of it, since `package.json`
+changes. Only the page's shared code is different, and nothing a
+visitor meets is meant to change: voices are as loud as they were,
+the slider reads as it did, and what a browser remembered is kept.
+The walking hint on a phone (6 in that list) goes out with it. Not
+yet deployed.
+
 ## What it is
 
 | | |

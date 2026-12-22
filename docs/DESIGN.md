@@ -408,4 +408,5 @@ screen reader.
    phone the open menu lies across most of the palace's name**,
    which sits under the buttons on a narrow screen, so that
    "Palazz" shows beside it. It was so before; the picture is new.
-   Left as it is, and put to Giles. Not yet deployed.
+   Put to Giles, who chose to leave it as it is (22 December 2026).
+   Not yet deployed.

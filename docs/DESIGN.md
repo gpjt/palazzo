@@ -5,7 +5,8 @@ landward side; a central block with a great hall and a loggia, and two
 wings; a terrace over the lake; a double stair down to a parterre with a
 fountain; a quay with steps into the water; and a tempietto along the
 shore. Other visitors are figures in long linen coats, each under a
-parasol of their own colour.
+parasol of their own colour, unless they have brought a figure of
+their own.
 
 It is a World-wide WAD site. The project's decisions are recorded in
 `DESIGN.md` of the `world-wide-wad` repository, by number; this note
@@ -72,8 +73,9 @@ custom shader, and the stock `Water` for the lake. No post-processing.
   looks (one door shader, coloured for each), the links they follow
   (`PORTALS`), and the label that names the destination
 - `80-plants.js` instanced plants
-- `85-visitors.js` how other people look, and what core's visitors code
-  needs to know about the palace
+- `85-visitors.js` how other people look, a figure of their own
+  included ("Figures of a visitor's own", below), and what core's
+  visitors code needs to know about the palace
 - `87-sound.js` what core's voice chat and sound controls need to know
   about the palace ("Voice chat", below)
 - `90-player.js` the places, what wwwad-walk needs to know about the
@@ -297,6 +299,71 @@ are round pictures now, as in the street and Nerathis, drawn by
 core's `wwwad-icons.js`; the words are still their names for a
 screen reader.
 
+## Figures of a visitor's own
+
+Added on 28 December 2026, the first site to have them (milestone 9
+in `world-wide-wad`'s design note, and its decision 33). Someone who
+has joined in chooses a file in the You panel, or gives the address
+of one; the palace's server checks it; everyone else who has joined
+in sees them in it. All of that is wwwad-core's shared code
+(`node_modules/wwwad-core/docs/AVATARS.md`). What is the palace's is
+how such a figure is drawn.
+
+**It was added by the site template's written steps** (its
+`CHANGES.md`, the two entries of 28 December 2026), as the first
+trial of them, in order, at wwwad-core `2c21414`. What they left out
+is below.
+
+**How a figure is drawn here** (`src/85-visitors.js`): a mesh of the
+wearer's own, in the same kind of material as the linen coats
+(`std`, as rough, in flat facets since its points move every frame),
+under the same sun, darkened where the palace's shadow falls and
+casting none, and left out of the lake's reflection as the palace's
+own figures are. A patch of shade is painted at its feet, smaller
+than a parasol's and under the figure's middle. The figure's colours,
+size and shape are its owner's and are not touched.
+
+**It has no parasol.** The parasol is what carries a visitor's chosen
+colour here, so a wearer's colour shows only round their name. Put to
+Giles as a question when this was built: whether a wearer should
+keep a parasol over their figure.
+
+**Seeing yourself.** With the You panel open, the visitor's own
+figure stands in a frame beside the panel (above it on a phone held
+upright), turning: the avatar they have chosen, or the palace's coat
+under a parasol of the colour picked. It is drawn over everything,
+walls included, as the template's is. The coat it is shown in is the
+first of the seven linens; which linen others see a visitor in is
+each page's own choice, by the order people arrived there.
+
+**What the steps left out, and what was done about each:**
+
+- *A site's own figure taller than two metres stood out of the
+  frame.* The shared code took a site's figure to be no taller than
+  a figure from a file may be. The palace's stands 2.4 m to the tip
+  of its parasol, which is 1.6 m across: the parasol lay over the
+  top of the frame, and on a phone ran off the top of the screen.
+  Cured in wwwad-core: the frame takes in a site's own figure up to
+  where its name goes (`headHeight`, 2.5 m here).
+- *The test hook must dress the made-up visitors.* The palace's
+  `dress` gives each visitor a coat, and its drawing reads it. The
+  shared test's visitors have none, so `__dbg.drawVisitors` gives
+  each one. The tool's own notes say so; the template's step does
+  not.
+- *This site builds once for all its tests*, where the template
+  builds before each: `npm run test:avatar` by itself tests the page
+  as last built (`npm run check` first).
+
+**Known against it, here:**
+
+- **The frame is faint against the palace.** It is a thin pale line,
+  and the façade behind it is pale and busy: the figure reads as
+  standing in the scene, very large, more than as a picture of
+  oneself. Clear enough indoors. Put to Giles.
+- Inside, the figure in the frame is as dark as the room is.
+- At most 32 are drawn, and the visitor's own is last in the list:
+  with 32 others in view of the server, it is not drawn.
+
 ## What has and has not been checked
 
 - Since the move, in headless Chromium only (13 December 2026): the page
@@ -364,6 +431,24 @@ screen reader.
   at, a desktop with the menu open and a phone. **Not checked:**
   anything by ear, a real microphone, a real phone. That needs the
   deployed site and two people.
+
+- Figures of a visitor's own (28 December 2026), in headless
+  Chromium only. Core's avatar test passes here, both parts: the
+  drawing (four test figures on the terrace, standing, walking,
+  running, and two drawn as the palace draws anyone), and the join
+  against the real server and this `place.json` (someone comes in
+  wearing a figure; a visitor puts one on through the You panel; the
+  other is told). Its eight pictures were looked at: the figures
+  stand in the sun before the loggia with shade at their feet; the
+  row sits well in the panel; the chosen figure stands in its frame
+  clear of the panel on a desktop and at a phone's width. Looked at
+  besides, with the cure for a tall figure in place: the palace's
+  own figure in the frame under a parasol of the colour picked, on a
+  desktop, at a phone's width upright and on its side; and it and an
+  avatar a metre and a half from the great hall's east wall, each
+  drawn over the wall. Every other test still passes. **Not
+  checked:** any of it by a person, on a real device, or behind
+  nginx; a figure from Blender here (core's tests read one).
 
 ## Done since the move
 
@@ -437,3 +522,11 @@ screen reader.
    listener by: that is core's, where the fault was seen and then
    seen gone. Deployed by Giles on 23 December 2026, who checked it
    there and found it working.
+10. **Figures of a visitor's own** (28 December 2026): "Figures of a
+    visitor's own", above. The first site to take them, by the site
+    template's steps. Moved to wwwad-core `e6f24ec` for it, which
+    also brings voices that a site may muffle by walls and floors
+    (26 December 2026; core's `docs/VOICE.md`, "What lies between
+    two people"). **The palace does not use that**: a voice in the
+    great hall is heard on the terrace as before, and whether it
+    should not be is Giles's to say. Not yet deployed.

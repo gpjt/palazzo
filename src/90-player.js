@@ -146,7 +146,10 @@ function installDebug() {                                  // hooks for the head
     doors: () => Object.fromEntries(Object.entries(DOOR_SHEET).map(([key, mat]) => [key, mat.uniforms.uHas.value === 1])),       // which doors are showing their pictures
     passTris() { water.visible = false; renderer.render(scene, camera); const main = renderer.info.render.triangles, calls = renderer.info.render.calls; water.visible = true; return { main, calls }; },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
-    P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt, drawVisitors: (list) => drawVisitors(list),
+    P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt,
+    // For a picture with figures in it and no server. An entry is as the shared code hands one over; the coat is what dress() in 85-visitors.js would have added.
+    drawVisitors: (list, dt) => drawVisitors(list.map((v, i) => (v.coat ? v : Object.assign(v, { coat: COATS[i % COATS.length] }))), dt),
+    avatar: (bytes) => wwwadAvatarBody(wwwadAvatarRead(new Uint8Array(bytes))),       // a figure of a visitor's own, for an entry of that list to wear ({ ..., speed, avatar }): the avatar test's
     voice, sound,                                            // voice chat and the sound controls (87-sound.js), for the voice test
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };

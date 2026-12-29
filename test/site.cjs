@@ -18,6 +18,13 @@ module.exports = {
   voice: { speaker: { walk: [0.6, -3] }, listener: { walk: [1.0, 1.5] }, onRight: { walk: [1.0, 1.5], yaw: 90 }, onLeft: { walk: [1.0, 1.5], yaw: 270 }, phoneDensity: 1,
     cfg: { q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } } },
 
+  // Figures of a visitor's own (the avatar test): the middle of the court in front of the loggia, on the terrace, where four
+  // of them stand in a row in the sun, and a view from five and a half metres off that looks at them with the palace behind.
+  // The page that joins in draws all the time, and is thinned out as for presence: taking a picture of the whole palace
+  // drawn in software timed out once, at the end of a long run.
+  avatars: { at: [0, 7, -2], view: { walk: [0, 3.5], yaw: 0 },
+    cfg: { q: { reflection: 128, terrainN: 110, midTrees: 120, nearTrees: 90 } } },
+
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [0, 3.5], named: ['quay', [-1.5, 46.8]] },
 

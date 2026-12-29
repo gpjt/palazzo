@@ -1,4 +1,5 @@
-// Assemble the single-file page: wwwad-core's client code (the protocol client, the chat box, visitors, portal links), the
+// Assemble the single-file page: wwwad-core's client code (the protocol client, the chat box, visitors, portal links,
+// the pictures for buttons, avatars, voice chat and the sound controls), the
 // walking library from wwwad-walk, then src/*.js in name order, inlined into src/page.html.
 //
 // The views through the doors are not in the page. They are files in static/pictures, served beside it: place.json lists that
@@ -13,7 +14,7 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
 const shared = (...f) => fs.readFileSync(path.join(root, 'node_modules', ...f), 'utf8');
 const client = [['wwwad-core', 'client', 'wwwad.js'], ['wwwad-core', 'client', 'wwwad-chat.js'], ['wwwad-core', 'client', 'wwwad-visitors.js'], ['wwwad-core', 'client', 'wwwad-links.js'],
-  ['wwwad-core', 'client', 'wwwad-icons.js'], ['wwwad-core', 'client', 'wwwad-voice.js'], ['wwwad-core', 'client', 'wwwad-sound.js'], ['wwwad-walk', 'wwwad-walk.js']].map((f) => shared(...f)).join('\n');
+  ['wwwad-core', 'client', 'wwwad-icons.js'], ['wwwad-core', 'client', 'wwwad-avatar.js'], ['wwwad-core', 'client', 'wwwad-voice.js'], ['wwwad-core', 'client', 'wwwad-sound.js'], ['wwwad-walk', 'wwwad-walk.js']].map((f) => shared(...f)).join('\n');
 const names = staticFiles.source(path.join(root, 'place.json'));       // wwwadStatic, and the names place.json gives this site's folders of files
 const code = [client, names, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');
 const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');

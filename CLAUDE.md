@@ -50,6 +50,66 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   his to set too: twelve metres, right "for now", he says. `npm run test:voice` is
   core's test of the join, in two browsers; it cannot hear.
   `docs/DESIGN.md`, "Voice chat", has the account.
+- **Figures of a visitor's own** (28 December 2026): someone who has
+  joined in may bring a figure in a file and be seen in it, here and
+  in every site that takes them. It is wwwad-core's shared code
+  (`node_modules/wwwad-core/docs/AVATARS.md` is the guide: what a
+  file must be, the limits, what is known against it), added here by
+  the site template's written steps, as the first trial of them.
+  `place.json` turns it on (`"avatars": true`): **to turn it off,
+  take that line out** and update, and the row in the You panel goes
+  and everyone is under a parasol again. `docs/DESIGN.md`, "Figures
+  of a visitor's own", has the account.
+  - **What a visitor does.** The You panel has a row: what they wear
+    ("Your avatar: walker.glb, 702 triangles", or "Your avatar: site
+    default"), "Choose a file", "From an address" and "Take it off".
+    A file goes to the palace's server at once to be checked; they
+    are seen in it when they press Change, and Cancel forgets it.
+    Their browser keeps the file for this site and sends it again
+    when the server has forgotten it. An address is read by the
+    visitor's own page (`https` only) and is told to nobody, the
+    server included. What a visitor reads says "avatar"; these notes
+    say "figure" for the thing drawn. All of that is the shared
+    code's and none of it is built here.
+  - **What the palace does**, in `src/85-visitors.js`: someone
+    wearing one has `v.avatar`. The palace asks it for the points
+    (`v.avatar.step(v.speed, dt)`), puts them in a mesh of that
+    wearer's own, and stands it where they are. Everyone else is
+    drawn as before. Points that come back `null`, and a `v.avatar`
+    that is `null` (as it is for the first moments after someone
+    arrives), mean the palace's own figure: do not decide once how a
+    visitor is drawn.
+  - **The manner is the palace's**: the same kind of material as the
+    coats, under the same sun, darkened by the palace's shadow and
+    casting none, left out of the lake's reflection, with a small
+    patch of shade painted at the feet. **No parasol**, so a wearer's
+    chosen colour shows nowhere but beside their name. The figure's
+    own colours, its size and its shape are its owner's: do not
+    scale it (not by `v.s` and `v.tall` either).
+  - **Nobody out of view is worked out**, which is most of what a
+    crowd costs. Keep that. At most 32 are drawn, as before.
+  - **Seeing yourself** (`self: true` where `wwwadVisitors` is
+    called): while the You panel is open the list has the visitor's
+    own figure in it, marked `v.self`, standing in a frame the shared
+    code draws. It is drawn over everything, walls included
+    (`ownMaterial`, `overAll`, `ownPlain`): its own avatar, or the
+    palace's coat and a parasol of the colour picked. It has no patch
+    of shade, since it does not stand on the ground. Anything new
+    that is done to everyone in the list must decide what it does
+    with `v.self`.
+  - **A figure is a stranger's choice of shape and colours, and
+    nothing else**: no text, no pictures, and numbers checked twice.
+    A wearer's name, a file's name and anything the server says of a
+    file are still untrusted text, which the shared code shows as
+    text. **A figure is not private**: the server gives it to anyone
+    who asks for it by its address. Do not tell a visitor otherwise.
+  - `npm run test:avatar` is core's test of the drawing and of the
+    join, and writes eight pictures (`shots/avatars_*.jpg`). **Look
+    at them** after any change to how figures are drawn or to the
+    panel: the checks count triangles and cannot tell a figure from a
+    heap of them. `avatars` in `test/site.cjs` says where the four
+    test figures stand, on the terrace. `__dbg.drawVisitors` gives
+    each made-up visitor a coat, as `dress` would.
 - **The buttons at the top are round pictures** (22 December 2026),
   where Places and Full screen were words: the two are still this
   page's buttons, worked by the walking library, and are given their
@@ -83,7 +143,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:presence, test:portal, test:voice
+npm test            # check, then test:page, test:walk, test:pictures, test:presence, test:portal, test:voice, test:avatar
 npm run serve       # http://127.0.0.1:8766/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```

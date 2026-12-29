@@ -14,12 +14,13 @@
     "test:presence": "node node_modules/wwwad-walk/test/tools/presence.cjs",
     "test:portal": "node node_modules/wwwad-walk/test/tools/portal.cjs",
     "test:voice": "node node_modules/wwwad-core/test/tools/voice.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice",
+    "test:avatar": "node node_modules/wwwad-core/test/tools/avatar.cjs",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar",
     "shot": "node node_modules/wwwad-core/test/tools/shot.cjs"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#39b4d7e9669e85c3d8d94f079737148d033976f548bd8515b56804c390714323",
+    "wwwad-core": "github:gpjt/wwwad-core#e6f24ec11bf3a8a054a2569eb2e29256358ba954946c1e38013998b59bca5f7e",
     "wwwad-walk": "github:gpjt/wwwad-walk#ebac33fb5d39432af8f8f3ebb7307d55f69c9043b2d042fd4851b2e76ba0da78"
   },
   "devDependencies": {

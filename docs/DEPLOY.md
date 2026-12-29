@@ -63,6 +63,14 @@ Worth trying after, with a second person: turn the microphone off
 and on, and be heard again. Deployed by Giles on 23 December 2026,
 who checked it and found it working.
 
+**Figures of a visitor's own go out by "Updating"** (built 28
+December 2026; `docs/DESIGN.md`, "Figures of a visitor's own"). It
+needs the whole update with the restart, since `package.json` and
+`place.json` both change: the site moves to `wwwad-core` `e6f24ec`.
+Nothing in nginx's file or the settings changes. "Figures of a
+visitor's own", below, says what the log should say and what to try.
+Not yet deployed, and nobody has tried any of it behind nginx.
+
 ## What it is
 
 | | |
@@ -217,6 +225,61 @@ the page.
 
 Flavio, the bot on the terrace, neither hears nor speaks: the server
 sends a bot no voice.
+
+## Figures of a visitor's own
+
+The palace lets someone who has joined in bring a figure of their
+own, in a file, and be seen in it: `place.json` says `"avatars":
+true`. wwwad-core's `docs/AVATARS.md`
+(`node_modules/wwwad-core/docs/AVATARS.md`) has what a file must be
+and what the server does with one. To turn it off, take that line out
+of `place.json` in the repository and update.
+
+What it asks of the machine:
+
+- **Nothing of nginx.** A page sends a file on a WebSocket at
+  `/avatar`, and fetches figures from addresses under `/avatar/`.
+  `location /` in this site's nginx file covers both. (Not yet tried
+  behind nginx by anyone, as of 28 December 2026: the palace is to be
+  the first.)
+- **Nothing on disk.** The figures the server has taken are kept in
+  its memory, at most a hundred. A hundred of the largest a file may
+  make would be about a hundred megabytes; ordinary ones are a tenth
+  of a megabyte each or less. Restarting the service forgets them
+  all, and each wearer's page sends its file again by itself, so for
+  a few seconds after a restart people are drawn under the palace's
+  parasols.
+- **Some work for the processor**: checking a file takes from a few
+  thousandths of a second to six seconds, at which the server gives
+  up on it. Only people on the site's list, and its bots, can send
+  one, and each only five at once and then one every thirty seconds.
+
+It comes with an ordinary update ("Updating", below, the whole of it:
+`place.json` and `package.json` have both changed, so the service is
+restarted). After the restart the service's log should say so:
+
+```
+sudo journalctl -u palazzo -n 30 --no-pager | grep -i figures
+```
+
+It should read `figures of a visitor's own are taken: at most 100
+held at once, in memory`. Then, signed in and joined in:
+
+1. Press You. There should be a row that says "Your avatar: site
+   default", with "Choose a file" and "From an address", and beside
+   the panel (above it on a phone held upright) a frame, "You, as
+   others see you", with a figure in a linen coat under a parasol of
+   your colour, turning.
+2. Choose a file. One to try is
+   `node_modules/wwwad-core/test/avatars/walker.glb`, copied to the
+   device. The row should say "Your avatar: walker.glb, 702
+   triangles", and the frame should show that figure.
+3. Press Change. A second person, joined in, should see the first in
+   it, and the first's name over its head.
+4. Press You and "Take it off", then Change: back under a parasol.
+
+A figure is not private: the server gives it to anyone who asks for
+it by its address.
 
 ## Bots
 

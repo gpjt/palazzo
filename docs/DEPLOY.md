@@ -55,6 +55,13 @@ after, on a desktop: a click on the view does nothing but give it
 the keyboard, a drag looks around, and the hint says nothing of
 holding the view. Deployed by Giles on 22 December 2026, and right.
 
+**The arrow keys look; moved to `wwwad-walk` `a6aa1fd`** (29
+December 2026; `docs/DESIGN.md`, "Done since the move", 13). It
+goes out by "Updating", the whole of it, since
+`package.json` changes. Only the page is different. Worth a look
+after, on a desktop: W, A, S and D walk, the four arrows look, and
+the hint says so. Not yet deployed.
+
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the
 move", 9). It goes out by "Updating", the whole of it, since
@@ -340,7 +347,8 @@ the keyboard up the raised panel lies over the title and the row of
 buttons at the top.
 
 **The box for joining in is the You panel since** (`wwwad-core`
-`081245f`, the project's decision 34; **not yet deployed**). He
+`081245f`, the project's decision 34; deployed and tried by him
+the same evening, below). He
 wanted the two "as close to identical as possible", the gilt frame
 with his figure in it included, and that took a change to the
 protocol: the server now says that the palace takes avatars as a
@@ -352,6 +360,20 @@ compare the box with the You panel; choose a file in the box and
 join in, and have a second visitor see the figure from the first;
 and on the phone, choose a file from the device and come back to
 the panel still open with the row naming the file.
+
+**Tried by Giles on 29 December 2026, the third trial that day**, on
+a desktop and the folding phone open and shut, with a second
+visitor, after deploying `69a5869`. All of it was as meant: the two
+boxes alike; a file chosen before joining in and seen by the other
+from the first; a figure the server had forgotten (the service
+restarted while he was signed out) sent as the box opened; and on
+the phone the box for an address kept each of three times, the
+frame above the keyboard, and no keyboard on pressing You. One
+thing seen: joining in after that restart, the second visitor saw
+"a very short blink" of the palace's own figure before his avatar.
+Likely the moments in which the other page fetches a newcomer's
+figure, which the shared code has always spent drawing the site's
+own; not shown, and not cured.
 
 ## Bots
 

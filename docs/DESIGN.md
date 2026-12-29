@@ -567,4 +567,12 @@ picture is almost blank behind the figure.
     already handed the visitor's own figure whenever the shared
     code had one, joined in or not. Looked at in pictures of the
     two boxes side by side, on a desktop and at a phone's width.
-    Not yet deployed.
+    Deployed by Giles that evening and tried, on a desktop and a
+    phone: `docs/DEPLOY.md`, "What Giles found".
+13. **The arrow keys look** (29 December 2026): moved to wwwad-walk
+    `a6aa1fd`, where W, A, S and D walk and the four arrow keys
+    look, as dragging does. The up and down arrows walked until
+    then; a visitor asked, and Giles agreed. Nothing in `src/`
+    changed; the hint reads "W A S D to walk, arrows or drag to
+    look". The whole suite passes on the new pin with no test
+    changed. Not yet deployed.

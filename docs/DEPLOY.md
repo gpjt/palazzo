@@ -317,9 +317,27 @@ service was restarted. What differed:
   the scene inside it washed out (`docs/DESIGN.md`, "Seeing
   yourself").
 
-All three go out by "Updating", the whole of it, since
-`package.json` changes (the site moves to `wwwad-core` `2aed125`).
-Not yet deployed. To try after, on the phone: choose a file
+All three went out by "Updating" on 29 December 2026 (`wwwad-core`
+`2aed125`), and he tried them that evening, on a desktop and on the
+folding phone open and shut. The panel stayed open after a file was
+chosen on the phone, and the file was worn: cured. The box for
+joining in said what would be worn, and "Take it off" there worked.
+The gilt frame and the wash looked right, indoors too. Two things
+were still wrong on the phone, both cured in the shared code since
+(`wwwad-core` `309d048`, by "Updating", the whole of it) and **not
+yet deployed**:
+
+- The box for an address sometimes shut while he was in another
+  app copying one (when the phone let go of the connection).
+- With the phone open, the keyboard covered half the frame: the
+  panel rode up above it and the frame did not. Shut, there is no
+  room for the frame with the keyboard up, which he does not mind.
+  The frame now keeps above a keyboard, and pressing You no longer
+  brings the keyboard up at all.
+
+Also seen in his pictures, and left for the better chat box: with
+the keyboard up the raised panel lies over the title and the row of
+buttons at the top. To try after, on the phone: choose a file
 from the device, and come back to the panel still open with the row
 naming the file; sign out and in again, and read "Your avatar: ..."
 in the box before joining in.

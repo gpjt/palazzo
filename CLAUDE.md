@@ -91,7 +91,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   - **Seeing yourself** (`self: true` where `wwwadVisitors` is
     called): while the You panel is open the list has the visitor's
     own figure in it, marked `v.self`, standing in a frame the shared
-    code draws. It is drawn over everything, walls included
+    code places and this site dresses as a gilt picture frame
+    (`.wwwad-self` in `src/page.html`; no background there, or the
+    figure is covered), with the scene inside it washed out by a
+    pale sheet behind the figure (`wash`, across `v.square`). It is drawn over everything, walls included
     (`ownMaterial`, `overAll`, `ownPlain`): its own avatar, or the
     palace's coat and a parasol of the colour picked. It has no patch
     of shade, since it does not stand on the ground. Anything new

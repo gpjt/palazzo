@@ -60,6 +60,12 @@ function buildVisitors() {
   // And the palace's own figure for a visitor who wears none: the coat and the parasol as meshes of their own, so that they
   // too can be drawn over everything.
   const ownPlain = [figures, parasols].map((mesh, i) => { const part = overAll(new THREE.Mesh(mesh.geometry, mesh.material.clone()), i); part.material.transparent = true; part.visible = false; scene.add(part); return part; });
+  // Behind it, the scene inside the frame is washed out, so that the figure reads as a picture of the visitor and not as
+  // someone standing in the place: a pale sheet across the frame's square (v.square, its four corners in the place, from the
+  // shared code), drawn after everything but the figure itself and over whatever is there.
+  const wash = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xf3f0e8, transparent: true, opacity: 0.5, depthTest: false, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }));
+  wash.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); wash.geometry.setIndex([0, 1, 2, 0, 2, 3]);
+  wash.renderOrder = 1e6 - 1; wash.frustumCulled = false; wash.matrixAutoUpdate = false; wash.layers.set(1); wash.visible = false; scene.add(wash);
   const inView = new THREE.Frustum(), viewMatrix = new THREE.Matrix4(), round = new THREE.Sphere();
   function wear(v) {
     const figure = v.avatar.figure, corners = wwwadAvatarCorners(figure), geometry = new THREE.BufferGeometry();
@@ -78,9 +84,11 @@ function buildVisitors() {
   drawVisitors = (list, dt = 0) => {
     const n = Math.min(list.length, VISITOR_MAX), kept = new Set();
     let plain = 0, shaded = 0, ownIsPlain = false;         // how many are drawn as the palace's own figure, how many wearers have their shade, and whether the visitor's own is the palace's
+    let framed = null;                                     // the square round the visitor's own figure, while they are shown it
     camera.updateMatrixWorld(); inView.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (let i = 0; i < n; i++) {
       const v = list[i];
+      if (v.self) framed = v.square || null;
       R.setFromAxisAngle(UP, v.yaw + PI);                  // a figure faces +z; a visitor's heading is the way their camera looks, which is -z
       if (v.avatar) {
         // Nobody out of view is worked out: that is most of what a crowd costs. Their movement waits where it was.
@@ -113,6 +121,8 @@ function buildVisitors() {
     if (plain) for (const mesh of [figures, parasols, shade]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
     if (shaded) wornShade.instanceMatrix.needsUpdate = true;
     for (const part of ownPlain) part.visible = ownIsPlain;
+    wash.visible = !!framed;
+    if (framed) { const corners = wash.geometry.attributes.position; framed.forEach((c, i) => corners.setXYZ(i, c[0], c[1], c[2])); corners.needsUpdate = true; }
     return n;
   };
 }

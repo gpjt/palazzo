@@ -336,6 +336,21 @@ walls included, as the template's is. The coat it is shown in is the
 first of the seven linens; which linen others see a visitor in is
 each page's own choice, by the order people arrived there.
 
+**The frame is a gilt picture frame** (29 December 2026): a beaded
+moulding with a boss at each corner, drawn as a small picture in
+the style sheet (`.wwwad-self` in `src/page.html`) and stretched
+round the square as a border, 20 pixels wide and narrower on a
+phone. The shared code fits the figure to what the border leaves.
+Giles's thought, after his first trial on the deployed site: a
+frame in keeping with each place. **Inside it the scene is washed
+out** by a sheet the colour of paper, half see-through, behind the
+figure (`wash` in `src/85-visitors.js`, across the square the shared
+code gives as `v.square`): his too, since with the frame alone it
+"looks a bit artificial". Looked at on the terrace at a desktop's
+size and a phone's, with the palace's own figure, the walker and the
+cat; and a metre and a half from the great hall's wall, where the
+picture is almost blank behind the figure.
+
 **What the steps left out, and what was done about each:**
 
 - *A site's own figure taller than two metres stood out of the
@@ -356,10 +371,10 @@ each page's own choice, by the order people arrived there.
 
 **Known against it, here:**
 
-- **The frame is faint against the palace.** It is a thin pale line,
-  and the façade behind it is pale and busy: the figure reads as
-  standing in the scene, very large, more than as a picture of
-  oneself. Clear enough indoors. Put to Giles.
+- *The frame was faint against the palace* as first deployed (28
+  December 2026): a pale line one pixel wide over a pale, busy
+  façade. Giles found it so. It is gilt now, above, and the shared
+  frame is thicker for sites that dress none.
 - Inside, the figure in the frame is as dark as the room is.
 - At most 32 are drawn, and the visitor's own is last in the list:
   with 32 others in view of the server, it is not drawn.
@@ -446,9 +461,13 @@ each page's own choice, by the order people arrived there.
   own figure in the frame under a parasol of the colour picked, on a
   desktop, at a phone's width upright and on its side; and it and an
   avatar a metre and a half from the great hall's east wall, each
-  drawn over the wall. Every other test still passes. **Not
-  checked:** any of it by a person, on a real device, or behind
-  nginx; a figure from Blender here (core's tests read one).
+  drawn over the wall. Every other test still passes. **By a
+  person:** Giles, on the deployed site on 29 December 2026, on a
+  desktop and a folding phone, with a second visitor and the
+  Blender figure among those worn (`docs/DEPLOY.md`, "What Giles
+  found"). **Not checked:** the gilt frame, the wash, and the cures
+  for what he found, by a person or on a real device; an iPhone;
+  more than two people.
 
 ## Done since the move
 
@@ -529,4 +548,12 @@ each page's own choice, by the order people arrived there.
     (26 December 2026; core's `docs/VOICE.md`, "What lies between
     two people"). **The palace does not use that**: a voice in the
     great hall is heard on the terrace as before, and whether it
-    should not be is Giles's to say. Not yet deployed.
+    should not be is Giles's to say. Deployed by Giles on 29
+    December 2026 and tried by him: `docs/DEPLOY.md`, "What Giles
+    found".
+11. **What he found, cured** (29 December 2026): moved to wwwad-core
+    `2aed125`, where a lost connection no longer shuts the You panel
+    and the box for joining in says what will be worn; and, here, a
+    gilt frame round the visitor's own figure with the scene inside
+    it washed out ("Figures of a visitor's own", "Seeing yourself").
+    The whole suite passes on the new pin. Not yet deployed.

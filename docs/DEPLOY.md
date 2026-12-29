@@ -69,7 +69,11 @@ needs the whole update with the restart, since `package.json` and
 `place.json` both change: the site moves to `wwwad-core` `e6f24ec`.
 Nothing in nginx's file or the settings changes. "Figures of a
 visitor's own", below, says what the log should say and what to try.
-Not yet deployed, and nobody has tried any of it behind nginx.
+Deployed by Giles on 29 December 2026, the first site with avatars
+and the first behind nginx, where nothing needed changing for them.
+He tried it on a desktop and on a folding phone, open and shut, and
+with a second visitor: "What Giles found", under that heading, has
+it.
 
 ## What it is
 
@@ -239,9 +243,8 @@ What it asks of the machine:
 
 - **Nothing of nginx.** A page sends a file on a WebSocket at
   `/avatar`, and fetches figures from addresses under `/avatar/`.
-  `location /` in this site's nginx file covers both. (Not yet tried
-  behind nginx by anyone, as of 28 December 2026: the palace is to be
-  the first.)
+  `location /` in this site's nginx file covers both. (So it did,
+  when Giles deployed this on 29 December 2026.)
 - **Nothing on disk.** The figures the server has taken are kept in
   its memory, at most a hundred. A hundred of the largest a file may
   make would be about a hundred megabytes; ordinary ones are a tenth
@@ -278,8 +281,48 @@ held at once, in memory`. Then, signed in and joined in:
    it, and the first's name over its head.
 4. Press You and "Take it off", then Change: back under a parasol.
 
+Someone watching who has not signed in sees no avatars: they are
+shown everyone as the palace's own figures, as they are shown no
+names. That is how the shared server is meant to behave.
+
 A figure is not private: the server gives it to anyone who asks for
 it by its address.
+
+### What Giles found (29 December 2026)
+
+On the deployed site, on a desktop and on a Samsung folding phone
+both open and shut (shut, it is cramped and usable), with a second
+visitor. All of the steps above were as they say, a figure fetched
+from GitHub's raw address among them, and so were: the walker, the
+cat and the Blender figure seen by a second visitor; voice while a
+figure was put on; and a figure coming back by itself after the
+service was restarted. What differed:
+
+- **On the phone, the You panel was gone on coming back from
+  choosing a file**, twice, with him standing where he had been and
+  the file not worn. The likely cause is a connection lost while
+  the file chooser was in front, which shut the panel. The shared
+  code no longer shuts it then, and keeps the file until the
+  connection is back. Not reproduced, so **whether that cures it is
+  for him to find on the phone**.
+- **The heaviest test figure** (`boxes.glb`, 94 bones) took about
+  two seconds, by eye, from choosing it to the row naming it.
+- **Joining in after signing in, the box had no row for an avatar**,
+  and he was then drawn in the one his browser remembered. The box
+  now says what will be worn, with "Take it off". There is no
+  picture of it there, and a file cannot be chosen there: until
+  someone has joined in the page is not told that the palace takes
+  avatars, and the server takes a file from nobody else.
+- **The frame was faint.** It is a gilt picture frame since, with
+  the scene inside it washed out (`docs/DESIGN.md`, "Seeing
+  yourself").
+
+All three go out by "Updating", the whole of it, since
+`package.json` changes (the site moves to `wwwad-core` `2aed125`).
+Not yet deployed. To try after, on the phone: choose a file
+from the device, and come back to the panel still open with the row
+naming the file; sign out and in again, and read "Your avatar: ..."
+in the box before joining in.
 
 ## Bots
 

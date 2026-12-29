@@ -556,4 +556,15 @@ picture is almost blank behind the figure.
     and the box for joining in says what will be worn; and, here, a
     gilt frame round the visitor's own figure with the scene inside
     it washed out ("Figures of a visitor's own", "Seeing yourself").
-    The whole suite passes on the new pin. Not yet deployed.
+    The whole suite passes on the new pin. Deployed that evening
+    and tried by him: `docs/DEPLOY.md`, "What Giles found".
+12. **His second trial, and joining in with an avatar** (29
+    December 2026): moved to wwwad-core `309d048` for two faults on
+    a phone (the box for an address shutting, the keyboard over the
+    frame), and then to `081245f`, where the box for joining in is
+    the You panel, gilt frame and all (the project's decision 34).
+    Nothing of the palace's own changed for either: its drawing was
+    already handed the visitor's own figure whenever the shared
+    code had one, joined in or not. Looked at in pictures of the
+    two boxes side by side, on a desktop and at a phone's width.
+    Not yet deployed.

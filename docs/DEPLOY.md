@@ -337,10 +337,21 @@ yet deployed**:
 
 Also seen in his pictures, and left for the better chat box: with
 the keyboard up the raised panel lies over the title and the row of
-buttons at the top. To try after, on the phone: choose a file
-from the device, and come back to the panel still open with the row
-naming the file; sign out and in again, and read "Your avatar: ..."
-in the box before joining in.
+buttons at the top.
+
+**The box for joining in is the You panel since** (`wwwad-core`
+`081245f`, the project's decision 34; **not yet deployed**). He
+wanted the two "as close to identical as possible", the gilt frame
+with his figure in it included, and that took a change to the
+protocol: the server now says that the palace takes avatars as a
+page connects, and takes a file from anyone who has signed in. The
+one difference left is the main button, "Join in" for "Change". It
+goes out by "Updating", the whole of it: **the server and the page
+must go together**. To try after: sign out and in again, and
+compare the box with the You panel; choose a file in the box and
+join in, and have a second visitor see the figure from the first;
+and on the phone, choose a file from the device and come back to
+the panel still open with the row naming the file.
 
 ## Bots
 

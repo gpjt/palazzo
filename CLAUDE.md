@@ -89,8 +89,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   - **Nobody out of view is worked out**, which is most of what a
     crowd costs. Keep that. At most 32 are drawn, as before.
   - **Seeing yourself** (`self: true` where `wwwadVisitors` is
-    called): while the You panel is open the list has the visitor's
-    own figure in it, marked `v.self`, standing in a frame the shared
+    called): while the You panel is open, or the box for joining in,
+    which is the same panel, the list has the visitor's own figure
+    in it, marked `v.self`, standing in a frame the shared
     code places and this site dresses as a gilt picture frame
     (`.wwwad-self` in `src/page.html`; no background there, or the
     figure is covered), with the scene inside it washed out by a

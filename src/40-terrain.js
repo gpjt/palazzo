@@ -130,7 +130,11 @@ function buildVillages() {
     const u = u0 + rr(-40, 40), v = side === 'near' ? shoreNear(u) - 40 : shoreFar(u) + 40, [x, z] = lakeXZ(u, v), h = naturalHeight(x, z);
     if (h > 1.6) list.push([x, h - 0.5, z, 5, 30, 5, rand() * PI, walls[3]]);                // campanile
   }
-  const mesh = new THREE.InstancedMesh(geo, std({ vertexColors: true, roughness: 0.9 }), list.length);
+  // The houses are drawn a few steps of depth nearer than they are (polygonOffset). They stand in a hillside up to five
+  // kilometres off, where the camera cannot tell a wall from the slope a few metres behind it, and without this the slope
+  // ate them a piece at a time, differently with every step the visitor took. More so the nearer the camera draws (0.1 m
+  // since 30 December 2026, 00-core.js), though some were eaten at 0.25 m too. A step of depth is millimetres close by.
+  const mesh = new THREE.InstancedMesh(geo, std({ vertexColors: true, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -6 }), list.length);
   list.forEach((s, i) => {
     mesh.setMatrixAt(i, _mx.compose(_v.set(s[0], s[1], s[2]), _q.setFromAxisAngle(_up, s[6]), _s.set(s[3], s[4], s[5])));
     mesh.setColorAt(i, s[7]);

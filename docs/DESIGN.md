@@ -654,5 +654,29 @@ furniture, and anything on a phone. No person has tried it.
     for it**. The whole suite passes with no test changed, and
     the cat stood at that spot again sees the base whole, level,
     looking up and along the wall. No test guards it: the next
-    one to move that number has only the comment beside it. Not
-    yet deployed.
+    one to move that number has only the comment beside it.
+    Deployed by Giles the same day: the hall is right, "but
+    there is a bit of flicker on the houses on the other side of
+    the lake when we move". 17 is for that.
+17. **The houses across the lake are drawn a few steps of depth
+    nearer than they are** (30 December 2026), so that the
+    hillside they stand in cannot eat them. Looked at through a
+    long lens from the quay, three villages from 2.2 km to 3.4 km
+    off: at 0.25 m some houses were already down to a roof or a
+    corner, at 0.1 m more of them, and which piece showed changed
+    as the camera moved, which is the flicker. The camera cannot
+    tell a wall from the slope a few metres behind it at that
+    range. With the houses' material given `polygonOffset` (-1,
+    -6: `buildVillages` in `src/40-terrain.js`) every house is
+    whole in five villages from 0.9 km to 4.8 km, at two places
+    of the camera each, which is better than it was before 16.
+    In the nearest the trees in front of the houses still hide
+    them. What it costs: a house less than some tens of metres
+    behind a ridge, kilometres off, would show through it; none
+    was seen. Giles's two ways out were the old 0.25 m with
+    something solid round each moulding, or putting up with the
+    flicker; this is a third, and keeps 16. Where two far houses
+    stand in each other they may still trade faces; not seen in
+    stills. **Not looked at on a real screen**, which is where
+    he saw the flicker. The whole suite passes with no test
+    changed. Not yet deployed.

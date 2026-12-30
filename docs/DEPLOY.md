@@ -91,7 +91,16 @@ in the cat,
 walk nose first into the wall of the great hall beside a pilaster
 and look about, and nothing should be cut open; then look across
 the lake from the terrace and the quay, where the far shore and the
-water's edge should be as steady as they were. Not yet deployed.
+water's edge should be as steady as they were. Deployed by Giles
+on 30 December 2026: the hall right, and the far houses flickering
+as he moved.
+
+**The houses across the lake drawn a little nearer in depth** (30
+December 2026; `docs/DESIGN.md`, "Done since the move", 17). Only
+the page is different: `git pull` and the build line are enough,
+with no restart. Worth trying after: walk along the quay and the
+terrace looking at the villages across the lake and down it, and
+the houses should hold still. Not yet deployed.
 
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the

@@ -142,6 +142,7 @@ const net = wwwadVisitors({
   worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   dress(v, n) { v.coat = COATS[n % COATS.length]; },
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
+  privacy: 'https://wwwad.gpjt.dev/privacy.html',          // what these sites keep, log and send: a "Privacy" link beside the button that signs in
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
     onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); } },                                      // and hand the keys back to walking afterwards

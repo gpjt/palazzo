@@ -24,7 +24,7 @@ wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
-  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: -2, yaw: PI },
+  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: EYES }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: -2, yaw: PI },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z, g) => g < 0.12 && !(Math.abs(x) < 4 && z > 49.4 && z < 54.2),       // no wading into the lake, except down the quay's water steps, where the door to Nerathis stands
   places: PLACES, offMenu: OFF_MENU,

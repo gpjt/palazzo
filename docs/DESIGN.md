@@ -374,9 +374,16 @@ project's design note, milestone 9, "Seeing from its eyes"). One line
 in `src/85-visitors.js` hands what the shared code says the visitor
 is seen as (`worn`) to the walking library's `setBody`. In the test
 cat the view is from 0.35 m above the pavement and 0.28 m ahead of
-her middle; in the palace's own figure it is from 1.68 m as before
-(`body.eye` in `src/90-player.js`). The body that collides is the
-same 0.38 m either way. Looked at with a second visitor on the
+her middle. In the palace's own figure it is from that figure's
+eyes as it is drawn for this visitor: `EYES` in
+`src/85-visitors.js`, which is 1.61 m, the middle of the figure's
+head, times the size the shared code gives each visitor (from 9 per
+cent shorter to 8 per cent taller, so from about 1.47 m to 1.74 m).
+Until then every view was from 1.68 m, above the head's middle and
+the same for a short figure as for a tall one, so that two people
+talking each saw the other's gaze miss them (Giles, 30 December
+2026: that is seen at once). A watcher, who has no figure, sees
+from 1.61 m. The body that collides is the same 0.38 m either way. Looked at with a second visitor on the
 terrace (looking up at them, and seen looking at them), straight
 down at the pavement, nose to the terrace's balustrade, in the
 loggia and on the water steps facing up: the view was whole each
@@ -603,3 +610,15 @@ furniture, and anything on a phone. No person has tried it.
     whole suite passes on the new pins with no test changed, and
     the avatar test has a new check and a new picture,
     `shots/avatars_from_its_eyes.jpg`. Not yet deployed.
+15. **The view is at the eyes of the visitor's own figure, at the
+    size it is drawn for them** (30 December 2026): moved to
+    wwwad-core `01b5c9c`, which tells a site how its own figure is
+    drawn for its visitor. "Figures of a visitor's own", "The view
+    is from the wearer's eyes", has it: `EYES`, 1.61 m, in
+    `src/85-visitors.js`, used for the view a page begins with and
+    in the `worn` line. Every view is a little lower than it was
+    (it was 1.68 m), and differs from one visitor to the next as
+    their figures do. The figure in the You panel's frame is the
+    size and the coat the others see, where it was the middle size
+    in one coat for everybody. The whole suite passes with no test
+    changed; the avatar test has a check of it. Not yet deployed.

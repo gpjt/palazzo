@@ -19,6 +19,7 @@
 // same sun as everything else, are not colliders, and are left out of the lake's reflection.
 const VISITOR_MAX = 32;                                    // how many visitors from the network are drawn at once
 const COATS = [[0.78, 0.72, 0.6], [0.55, 0.63, 0.72], [0.74, 0.56, 0.5], [0.56, 0.66, 0.54], [0.66, 0.62, 0.74], [0.4, 0.44, 0.52], [0.82, 0.8, 0.76]];       // linens, kept below white so the sun does not wash them out
+const EYES = 1.61;                                         // where the palace's own figure sees from, in metres above its feet at its middle size: the middle of its head, below. The view is put there (90-player.js, and `worn` below)
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {
   const paint = (g, c) => { g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => c[i % 3]), 3)); return g; };
@@ -136,8 +137,9 @@ const net = wwwadVisitors({
   draw: (list, dt) => drawVisitors(list, dt),
   self: true,                                              // while the You panel is open, the list has the visitor's own figure in it too, marked v.self, for them to see
   // The view is from the eyes of whatever the others see this visitor as. In a figure of their own (a cat, say) it is from
-  // that figure's eyes, and the body is as long as the figure is; in the palace's own figure it is as 90-player.js began it.
-  worn: (figure) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : undefined),
+  // that figure's eyes, and the body is as long as the figure is. In the palace's own figure it is from that figure's eyes as
+  // it is drawn for them: each visitor's is a little larger or smaller than the next one's (v.s and v.tall), and `drawn` is theirs.
+  worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   dress(v, n) { v.coat = COATS[n % COATS.length]; },
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',

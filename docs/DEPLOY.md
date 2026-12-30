@@ -72,6 +72,15 @@ and the server and the page go together. A figure the server took
 before the update is forgotten by the restart and sent again by its
 wearer's page, as ever. Not yet deployed.
 
+**The view at the eyes of the visitor's own figure; moved to
+`wwwad-core` `01b5c9c`** (30 December 2026; `docs/DESIGN.md`, "Done
+since the move", 15). It goes out with the one above, by
+"Updating", the whole of it, with the restart. Only the page is
+different. Worth trying after, with a second person, each in the
+palace's own figure: stand facing each other and look each other
+in the face; each should see the other looking at them, and not
+over their head or at their chest. Not yet deployed.
+
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the
 move", 9). It goes out by "Updating", the whole of it, since

@@ -63,6 +63,15 @@ after, on a desktop: W, A, S and D walk, the four arrows look, and
 the hint says so. Deployed by Giles, who reported on 30 December
 2026 that he had tried it and found all of it right.
 
+**The view from an avatar's eyes, and the microphone kept across a
+change; moved to `wwwad-core` `6f94661` and `wwwad-walk` `59b59ac`**
+(30 December 2026; `docs/DESIGN.md`, "Done since the move", 14). It
+goes out by "Updating", the whole of it, with the restart: the
+server's code is newer too (it reads where a figure's eyes are),
+and the server and the page go together. A figure the server took
+before the update is forgotten by the restart and sent again by its
+wearer's page, as ever. Not yet deployed.
+
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the
 move", 9). It goes out by "Updating", the whole of it, since

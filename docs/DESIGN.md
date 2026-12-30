@@ -369,6 +369,21 @@ picture is almost blank behind the figure.
   builds before each: `npm run test:avatar` by itself tests the page
   as last built (`npm run check` first).
 
+**The view is from the wearer's eyes** (30 December 2026; the
+project's design note, milestone 9, "Seeing from its eyes"). One line
+in `src/85-visitors.js` hands what the shared code says the visitor
+is seen as (`worn`) to the walking library's `setBody`. In the test
+cat the view is from 0.35 m above the pavement and 0.28 m ahead of
+her middle; in the palace's own figure it is from 1.68 m as before
+(`body.eye` in `src/90-player.js`). The body that collides is the
+same 0.38 m either way. Looked at with a second visitor on the
+terrace (looking up at them, and seen looking at them), straight
+down at the pavement, nose to the terrace's balustrade, in the
+loggia and on the water steps facing up: the view was whole each
+time, though the camera here draws nothing nearer than a quarter of
+a metre. **Not looked at:** the great stair, indoors beside
+furniture, and anything on a phone. No person has tried it.
+
 **Known against it, here:**
 
 - *The frame was faint against the palace* as first deployed (28
@@ -577,3 +592,14 @@ picture is almost blank behind the figure.
     look". The whole suite passes on the new pin with no test
     changed. Deployed by Giles, who reported on 30 December 2026
     that he had tried it there and found all of it right.
+14. **The view from an avatar's eyes, and the microphone kept
+    across a change** (30 December 2026): moved to wwwad-core
+    `6f94661` and wwwad-walk `59b59ac`. Both were found by Giles
+    in a long talk by voice on the 29th, some of it here: in the
+    cat he saw from a person's height, and putting it on turned
+    his microphone off. "Figures of a visitor's own" has the
+    first ("The view is from the wearer's eyes"), which is one
+    line in `src/85-visitors.js`; the second is core's alone. The
+    whole suite passes on the new pins with no test changed, and
+    the avatar test has a new check and a new picture,
+    `shots/avatars_from_its_eyes.jpg`. Not yet deployed.

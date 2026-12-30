@@ -135,6 +135,9 @@ const net = wwwadVisitors({
   me: () => [P.x, P.gy, P.z, P.yaw],
   draw: (list, dt) => drawVisitors(list, dt),
   self: true,                                              // while the You panel is open, the list has the visitor's own figure in it too, marked v.self, for them to see
+  // The view is from the eyes of whatever the others see this visitor as. In a figure of their own (a cat, say) it is from
+  // that figure's eyes, and the body is as long as the figure is; in the palace's own figure it is as 90-player.js began it.
+  worn: (figure) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : undefined),
   dress(v, n) { v.coat = COATS[n % COATS.length]; },
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',

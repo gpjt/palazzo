@@ -679,4 +679,8 @@ furniture, and anything on a phone. No person has tried it.
     stand in each other they may still trade faces; not seen in
     stills. **Not looked at on a real screen**, which is where
     he saw the flicker. The whole suite passes with no test
-    changed. Not yet deployed.
+    changed. Deployed by Giles the same day, and the houses hold
+    still. **Left, and queued by him:** "a tiny amount of
+    flicker, around the shoreline". Not looked into; a guess is
+    the far land against the water where the two meet, which the
+    houses' cure does nothing for.

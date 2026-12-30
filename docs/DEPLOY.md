@@ -100,7 +100,8 @@ December 2026; `docs/DESIGN.md`, "Done since the move", 17). Only
 the page is different: `git pull` and the build line are enough,
 with no restart. Worth trying after: walk along the quay and the
 terrace looking at the villages across the lake and down it, and
-the houses should hold still. Not yet deployed.
+the houses should hold still. Deployed by Giles on 30 December
+2026: they do, with a little flicker left at the far shoreline.
 
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the

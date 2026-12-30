@@ -684,3 +684,17 @@ furniture, and anything on a phone. No person has tried it.
     flicker, around the shoreline". Not looked into; a guess is
     the far land against the water where the two meet, which the
     houses' cure does nothing for.
+18. **Moved to wwwad-core `55b4e5f`: the site may be opened to
+    everyone** (30 December 2026). Giles means to write about the
+    project in public, so a list of friends will no longer do: core
+    lets a site keep a list of those kept out in its place, with
+    anyone else who signs in with Google let in (decision 21's
+    addendum in `world-wide-wad`'s design note). Which list a site
+    has is a line of its settings on the machine, so nothing here
+    says: `docs/DEPLOY.md` has the two commands, to be run after the
+    update. For a visitor the one difference before then is the
+    wording when an account is turned away. The server's log now has
+    the address beside the name on each arrival. Here a stranger
+    may also send a figure of their own to be checked, as a
+    friend may. Nothing in `src/` changed, and the whole suite
+    passes on the new pin with no test changed. Not yet deployed.

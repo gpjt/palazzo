@@ -103,6 +103,44 @@ terrace looking at the villages across the lake and down it, and
 the houses should hold still. Deployed by Giles on 30 December
 2026: they do, with a little flicker left at the far shoreline.
 
+**Moved to `wwwad-core` `55b4e5f`: the site may be opened to everyone**
+(30 December 2026; `docs/DESIGN.md`, "Done since the move", 18). It
+goes out by "Updating", the whole of it, with the restart, and
+comes up as it was: friends only. Opening it is a change to the
+settings, made
+**after** the update and not before, since the older server does not
+start with the new line. Once for the machine, an empty list of those
+kept out:
+
+```
+sudo touch /etc/wwwad/blocked.txt && sudo chown root:wwwad /etc/wwwad/blocked.txt && sudo chmod 640 /etc/wwwad/blocked.txt
+```
+
+Then for this site, the one line of its settings changed, and a
+restart:
+
+```
+sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' /etc/wwwad/palazzo.env && sudo systemctl restart palazzo
+```
+
+To see that it took (this prints the name of a file and nobody's
+address):
+
+```
+sudo journalctl -u palazzo -n 30 --no-pager | grep "may join in"
+```
+
+It should say that anyone with a Google account may join in, but for
+those listed in `/etc/wwwad/blocked.txt`. To go back to friends only:
+
+```
+sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=.*|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/palazzo.env && sudo systemctl restart palazzo
+```
+
+Keeping someone out, and finding the address behind a name, is in
+core's `docs/SIGN-IN-SETUP.md`, "Keeping someone out of an open
+site". Not yet deployed.
+
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the
 move", 9). It goes out by "Updating", the whole of it, since
@@ -181,6 +219,12 @@ once").
    core's `docs/SIGN-IN-SETUP.md`. The last tells the site's server to
    leave the doors' pictures to nginx (step 4, and "The doors'
    pictures" below). The file is never put in a repository.
+
+   **Once the site is open to everyone** (30 December 2026, the entry
+   near the top of this file), the sixth line is
+   `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt` instead: a list of
+   the addresses kept out, where the other was a list of those let
+   in. A site has one or the other.
 
    ```
    sudo chown root:wwwad /etc/wwwad/palazzo.env
@@ -302,8 +346,10 @@ What it asks of the machine:
   parasols.
 - **Some work for the processor**: checking a file takes from a few
   thousandths of a second to six seconds, at which the server gives
-  up on it. Only people on the site's list, and its bots, can send
-  one, and each only five at once and then one every thirty seconds.
+  up on it. Only people who may join in, and the site's bots, can
+  send one, and each only five at once and then one every thirty
+  seconds. (Once the site is open to everyone, that is anyone with a
+  Google account.)
 
 It comes with an ordinary update ("Updating", below, the whole of it:
 `place.json` and `package.json` have both changed, so the service is

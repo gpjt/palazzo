@@ -94,7 +94,10 @@ const scene = new THREE.Scene();
 const HAZE = new THREE.Color(0xbccbd9);
 scene.fog = new THREE.FogExp2(HAZE, 0.00013);
 
-const camera = new THREE.PerspectiveCamera(60, 1, 0.25, 18000);
+// Nothing nearer the eye than 0.1 m is drawn. The walking library lets the eye come within 0.37 m of what is solid, and mouldings
+// that stop nobody stand as much as 0.2 m out from a wall (a pilaster's base in the great hall), so the eye can be 0.17 m from a
+// face. At 0.25 m, as this was until 30 December 2026, the view from a cat's height cut such a base open.
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 18000);
 camera.rotation.order = 'YXZ';
 camera.layers.enable(1);                             // layer 1 = small detail the lake reflection skips
 

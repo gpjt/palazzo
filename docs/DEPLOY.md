@@ -70,7 +70,8 @@ goes out by "Updating", the whole of it, with the restart: the
 server's code is newer too (it reads where a figure's eyes are),
 and the server and the page go together. A figure the server took
 before the update is forgotten by the restart and sent again by its
-wearer's page, as ever. Not yet deployed.
+wearer's page, as ever. Deployed by Giles on 30 December 2026 and
+tried on a desktop and a phone.
 
 **The view at the eyes of the visitor's own figure; moved to
 `wwwad-core` `01b5c9c`** (30 December 2026; `docs/DESIGN.md`, "Done
@@ -79,7 +80,18 @@ since the move", 15). It goes out with the one above, by
 different. Worth trying after, with a second person, each in the
 palace's own figure: stand facing each other and look each other
 in the face; each should see the other looking at them, and not
-over their head or at their chest. Not yet deployed.
+over their head or at their chest. Deployed by Giles on 30
+December 2026 and tried on a desktop and a phone: right.
+
+**Nothing nearer than 0.1 m is cut from the view** (30 December
+2026; `docs/DESIGN.md`, "Done since the move", 16). Only the page
+is different, and `package.json` is not: `git pull` and the build
+line are enough, with no restart ("Updating"). Worth trying after:
+in the cat,
+walk nose first into the wall of the great hall beside a pilaster
+and look about, and nothing should be cut open; then look across
+the lake from the terrace and the quay, where the far shore and the
+water's edge should be as steady as they were. Not yet deployed.
 
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the

@@ -609,7 +609,9 @@ furniture, and anything on a phone. No person has tried it.
     line in `src/85-visitors.js`; the second is core's alone. The
     whole suite passes on the new pins with no test changed, and
     the avatar test has a new check and a new picture,
-    `shots/avatars_from_its_eyes.jpg`. Not yet deployed.
+    `shots/avatars_from_its_eyes.jpg`. Deployed by Giles on 30
+    December 2026 with 15, and tried by him on a desktop and a
+    phone with a second visitor: right, but for what 16 has.
 15. **The view is at the eyes of the visitor's own figure, at the
     size it is drawn for them** (30 December 2026): moved to
     wwwad-core `01b5c9c`, which tells a site how its own figure is
@@ -621,4 +623,36 @@ furniture, and anything on a phone. No person has tried it.
     their figures do. The figure in the You panel's frame is the
     size and the coat the others see, where it was the middle size
     in one coat for everybody. The whole suite passes with no test
-    changed; the avatar test has a check of it. Not yet deployed.
+    changed; the avatar test has a check of it. Deployed and
+    tried by Giles with 14, on 30 December 2026: two in the
+    palace's own figures look at each other as they should, the
+    view moves with a change of colour, and the frame shows the
+    coat the other sees. **Found by him:** the cat does not tilt
+    its head, so which way its wearer looks cannot be seen (to be
+    talked through; `world-wide-wad`'s design note, "Open
+    questions for Giles"); and what 16 cures.
+16. **Nothing nearer than 0.1 m is cut from the view, where it was
+    0.25 m** (30 December 2026). Giles, in the cat, in the great
+    hall at -10.9, -26.6 and looking at 54 degrees: "I could see
+    through the wall." Stood there again in a headless browser:
+    the eye is 0.17 m from the base of a pilaster, which stands
+    0.2 m out from the wall and stops nobody, and the camera drew
+    nothing nearer than 0.25 m, so the base was cut open and its
+    inside shown. (The walking library held the eye back from the
+    wall as it should: 0.37 m.) At a person's height the same
+    could be had of a pilaster's shaft, 0.13 m out, by looking
+    along the wall, and always could; a cat's eye is beside the
+    deeper base. The cure is the one number, in `src/00-core.js`:
+    0.1 m, as the site template has it, which is under the 0.17 m
+    in any window up to two and a third times as wide as high.
+    The cost would be in what is far off, since the camera sees
+    to 18 km and a nearer limit tells far things apart less
+    well. Looked for across the lake from the quay with the limit
+    at 0.25 m, 0.1 m and 0.002 m: the first two are alike, and
+    only the last shows the far shore breaking up. That is one
+    software renderer; **a real screen has not been looked at
+    for it**. The whole suite passes with no test changed, and
+    the cat stood at that spot again sees the base whole, level,
+    looking up and along the wall. No test guards it: the next
+    one to move that number has only the comment beside it. Not
+    yet deployed.

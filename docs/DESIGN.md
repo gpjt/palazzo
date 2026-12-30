@@ -575,4 +575,5 @@ picture is almost blank behind the figure.
     then; a visitor asked, and Giles agreed. Nothing in `src/`
     changed; the hint reads "W A S D to walk, arrows or drag to
     look". The whole suite passes on the new pin with no test
-    changed. Not yet deployed.
+    changed. Deployed by Giles, who reported on 30 December 2026
+    that he had tried it there and found all of it right.

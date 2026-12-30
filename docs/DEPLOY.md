@@ -60,7 +60,8 @@ December 2026; `docs/DESIGN.md`, "Done since the move", 13). It
 goes out by "Updating", the whole of it, since
 `package.json` changes. Only the page is different. Worth a look
 after, on a desktop: W, A, S and D walk, the four arrows look, and
-the hint says so. Not yet deployed.
+the hint says so. Deployed by Giles, who reported on 30 December
+2026 that he had tried it and found all of it right.
 
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the

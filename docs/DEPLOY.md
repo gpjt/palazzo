@@ -139,7 +139,10 @@ sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=.*|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.
 
 Keeping someone out, and finding the address behind a name, is in
 core's `docs/SIGN-IN-SETUP.md`, "Keeping someone out of an open
-site". Not yet deployed.
+site". Deployed by Giles on 30 December 2026, and the site opened
+that day: he joined with a Google account that was on no list,
+was turned away with an address in the list of those kept out, and
+found whose account a name was by the log.
 
 **Moved to `wwwad-core` `39b4d7e`: a microphone turned off and on is
 heard again** (23 December 2026; `docs/DESIGN.md`, "Done since the
@@ -220,11 +223,11 @@ once").
    leave the doors' pictures to nginx (step 4, and "The doors'
    pictures" below). The file is never put in a repository.
 
-   **Once the site is open to everyone** (30 December 2026, the entry
-   near the top of this file), the sixth line is
-   `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt` instead: a list of
-   the addresses kept out, where the other was a list of those let
-   in. A site has one or the other.
+   **The site is open to everyone since 30 December 2026** (the entry
+   near the top of this file): on the machine the sixth line is now
+   `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt`, a list of the
+   addresses kept out, where the other was a list of those let in.
+   A site has one or the other.
 
    ```
    sudo chown root:wwwad /etc/wwwad/palazzo.env
@@ -348,7 +351,7 @@ What it asks of the machine:
   thousandths of a second to six seconds, at which the server gives
   up on it. Only people who may join in, and the site's bots, can
   send one, and each only five at once and then one every thirty
-  seconds. (Once the site is open to everyone, that is anyone with a
+  seconds. (The site being open to everyone, that is anyone with a
   Google account.)
 
 It comes with an ordinary update ("Updating", below, the whole of it:

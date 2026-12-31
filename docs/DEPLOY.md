@@ -168,7 +168,9 @@ clear this site's cached files first, in the browser that
 watches**: one that fetched the figure before this update keeps the
 old form for a year, and shows no tip. The wearer looks up and then
 down, and the other should see the figure's head tip with them.
-Not yet deployed.
+Deployed by Giles on 31 December 2026 and tried with the cat, on a
+desktop and a phone: right. What he found beside it is in
+`docs/DESIGN.md`, "Done since the move", 21.
 
 **Heads that tip with a visitor's view** (31 December 2026;
 `docs/DESIGN.md`, "Done since the move", 20). The page alone

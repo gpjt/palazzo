@@ -774,4 +774,16 @@ furniture, and anything on a phone. No person has tried it.
     on the pin. **A browser that fetched a figure before this
     keeps the old form for a year**, and there the figure does
     not tip: a private window shows it, or clearing this site's
-    cached files. Not yet deployed or tried by anyone.
+    cached files. **Deployed by Giles on 31 December 2026 and
+    tried with the cat**, on a desktop and a phone: her head
+    tips up and down and stops where a neck would, the palace's
+    own figures tip as before, and she stays tipped as she
+    walks ("modulo that a cat actually looking at you is
+    un-catty in various ways"). **Found beside it, and not
+    new**: he opened the You panel and saw the cat's belly. The
+    figure in the frame is stood along the line the visitor is
+    looking, and upright, so someone looking up sees it from
+    below; and a cat's wearer is mostly looking up, at people.
+    It is the shared code's, any figure does it, and it is with
+    Giles to decide (the project's design note, "Open questions
+    for Giles").

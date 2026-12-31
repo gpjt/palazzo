@@ -726,4 +726,6 @@ furniture, and anything on a phone. No person has tried it.
     site's own share of it: it fetches three.js from jsDelivr and
     its fonts from Google, and it takes figures of a visitor's
     own. What a bot let in here does with what it is sent is that
-    bot's own, and the page names each. Not yet deployed.
+    bot's own, and the page names each. Deployed by
+    Giles on 31 December 2026 and tried on a desktop and a phone:
+    right.

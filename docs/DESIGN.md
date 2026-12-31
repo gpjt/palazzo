@@ -834,4 +834,6 @@ furniture, and anything on a phone. No person has tried it.
     Giles that day**: the words that name a door ("To the
     Interstice", and where it leads) lie over the palace's name
     at the top of a narrow screen. Only the page changes, so it
-    goes out without a restart. Not deployed.
+    goes out without a restart. **Deployed by Giles on 31
+    December 2026**, who reports that the tour works on the live
+    site.

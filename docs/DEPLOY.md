@@ -157,6 +157,15 @@ and You, and on a phone the four should fit one row. It goes while
 the You panel or the box for typing chat is open. Deployed by Giles
 on 31 December 2026 and tried on a desktop and a phone: right.
 
+**Tours, and `wwwad-core` `0c841be`** (31 December 2026;
+`docs/DESIGN.md`, "Done since the move", 22). The page alone changed
+(the pin brings only a test tool), so `git pull` and the build line
+are enough, with no restart ("Updating"). To check it, put
+`?tour=palace` after the site's address: the page should open on the
+terrace with a bar at the foot, nobody else there and no way to sign
+in, and the arrows should step through four views. Deployed by Giles
+on 31 December 2026: the tour works on the live site.
+
 **Moved to `wwwad-core` `407838b`: the framed avatar is seen level**
 (31 December 2026; `docs/DESIGN.md`, "Done since the move", 21). The
 page alone changed, so `git pull` and the build line are enough, with

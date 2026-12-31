@@ -784,6 +784,14 @@ furniture, and anything on a phone. No person has tried it.
     figure in the frame is stood along the line the visitor is
     looking, and upright, so someone looking up sees it from
     below; and a cat's wearer is mostly looking up, at people.
-    It is the shared code's, any figure does it, and it is with
-    Giles to decide (the project's design note, "Open questions
-    for Giles").
+    It is the shared code's, and any figure does it. **Cured
+    for a figure from a file** (wwwad-core `407838b`, the same
+    day, at his word): the shared code turns the framed figure
+    to stand square to the visitor's line of sight, so it is
+    seen level whichever way they look. Nothing here changed
+    but the pin, and only the page's code differs, so it goes
+    out without a restart. `npm run test:avatar` checks it and
+    its picture was looked at: the view tipped up thirty
+    degrees, and the cat in the frame seen from the side. The
+    palace's own figure in the frame is not turned yet: that
+    waits for the frame in every site.

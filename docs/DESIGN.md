@@ -757,3 +757,21 @@ furniture, and anything on a phone. No person has tried it.
     in `shots/`. Giles, shown the pictures: "loving the mafia
     vibe from the palazzo figures". Deployed by him on 31 December
     2026 and tried: right.
+21. **Moved to wwwad-core `be1f55b`: an avatar's head tips too** (31
+    December 2026). What Giles found here on the 30th, wearing the
+    test cat: her head did not tilt, so nobody could see where she
+    looked. The shared code now tips the head of a figure of a
+    visitor's own by its wearer's look, 34 degrees at most, the
+    head being the bone its file's `eyes` hang from (core's
+    `docs/AVATARS.md`, "A head that tips"). Nothing in this
+    site's own files changed but the pin: the points it draws
+    come to it already tipped. Both halves of core changed, the
+    server's reader and the page, so it goes out by the whole
+    update with a restart. Looked at before the pin, with that
+    core copied in by hand: a second visitor, a metre and a half
+    to the cat's side, sees her lift her nose when her wearer
+    looks up and drop it when they look down. `npm test` passes
+    on the pin. **A browser that fetched a figure before this
+    keeps the old form for a year**, and there the figure does
+    not tip: a private window shows it, or clearing this site's
+    cached files. Not yet deployed or tried by anyone.

@@ -157,6 +157,19 @@ and You, and on a phone the four should fit one row. It goes while
 the You panel or the box for typing chat is open. Deployed by Giles
 on 31 December 2026 and tried on a desktop and a phone: right.
 
+**Moved to `wwwad-core` `be1f55b`: an avatar's head tips too** (31
+December 2026; `docs/DESIGN.md`, "Done since the move", 21). The
+server and the page both changed, so it goes out by the whole
+update with the restart ("Updating"). To check it, two people who
+have joined in, or one person in two windows signed in as two
+accounts, one of them wearing a figure whose file hangs its `eyes`
+from a head bone (core's test cat does). **Use a private window, or
+clear this site's cached files first, in the browser that
+watches**: one that fetched the figure before this update keeps the
+old form for a year, and shows no tip. The wearer looks up and then
+down, and the other should see the figure's head tip with them.
+Not yet deployed.
+
 **Heads that tip with a visitor's view** (31 December 2026;
 `docs/DESIGN.md`, "Done since the move", 20). The page alone
 changed, so `git pull` and the build line are enough, with no

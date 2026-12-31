@@ -15,7 +15,8 @@
     "test:portal": "node node_modules/wwwad-walk/test/tools/portal.cjs",
     "test:voice": "node node_modules/wwwad-core/test/tools/voice.cjs",
     "test:avatar": "node node_modules/wwwad-core/test/tools/avatar.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar",
+    "test:gaze": "node test/gaze.cjs",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar && npm run test:gaze",
     "shot": "node node_modules/wwwad-core/test/tools/shot.cjs"
   },
   "dependencies": {

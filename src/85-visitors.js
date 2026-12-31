@@ -15,30 +15,52 @@
 
 // --- the figure ------------------------------------------------------------------
 // A visitor here is someone in a long linen coat under a parasol of their own colour: the street's umbrella, for better weather.
-// Three instanced meshes (figures, parasols, and a patch of shade under each), none drawn until someone comes. They are lit by the
-// same sun as everything else, are not colliders, and are left out of the lake's reflection.
+// Four instanced meshes (figures, their heads, parasols, and a patch of shade under each), none drawn until someone comes. They
+// are lit by the same sun as everything else, are not colliders, and are left out of the lake's reflection.
+// The head is a mesh of its own because it tips at the neck with its visitor's view, up and down, so that the others can see
+// where they are looking. For that to show, a head has a front: dark glasses across the eyes, which is what a visitor's view
+// is drawn from; a nose; and hair over the crown and the back, so that from the side the line between face and hair tips too.
 const VISITOR_MAX = 32;                                    // how many visitors from the network are drawn at once
 const COATS = [[0.78, 0.72, 0.6], [0.55, 0.63, 0.72], [0.74, 0.56, 0.5], [0.56, 0.66, 0.54], [0.66, 0.62, 0.74], [0.4, 0.44, 0.52], [0.82, 0.8, 0.76]];       // linens, kept below white so the sun does not wash them out
-const EYES = 1.61;                                         // where the palace's own figure sees from, in metres above its feet at its middle size: the middle of its head, below. The view is put there (90-player.js, and `worn` below)
+const EYES = 1.61;                                         // where the palace's own figure sees from, in metres above its feet at its middle size: the middle of its head and of its dark glasses, below. The view is put there (90-player.js, and `worn` below)
+const NECK = 1.52, NECK_MOST = 0.6;                        // how high the neck is, where the head tips; and the most it tips, in radians (34 degrees). A visitor may look nearly straight up or down; past this the head stays where it is
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {
   const paint = (g, c) => { g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => c[i % 3]), 3)); return g; };
-  const cloth = [1, 1, 1], face = [0.66, 0.54, 0.46], dark = [0.16, 0.14, 0.13], wood = [0.36, 0.25, 0.17];       // cloth takes each visitor's own coat colour
+  const cloth = [1, 1, 1], face = [0.66, 0.54, 0.46], dark = [0.16, 0.14, 0.13], wood = [0.36, 0.25, 0.17], glass = [0.03, 0.03, 0.04];       // cloth takes each visitor's own coat colour
   const figure = mergeGeometries([                         // stands on y = 0, faces +z
     paint(new THREE.CylinderGeometry(0.16, 0.27, 1.15, 10).translate(0, 0.865, 0), cloth),                 // coat, shin to shoulder
     paint(new THREE.SphereGeometry(0.2, 10, 6).scale(1, 0.42, 0.72).translate(0, 1.43, 0), cloth),          // shoulders
-    paint(new THREE.SphereGeometry(0.105, 10, 8).translate(0, 1.61, 0), face),                              // head
-    paint(new THREE.SphereGeometry(0.112, 10, 6, 0, TAU, 0, 1.25).translate(0, 1.615, -0.012), dark),        // hair
     ...[-1, 1].map((sx) => paint(new THREE.BoxGeometry(0.1, 0.3, 0.13).translate(sx * 0.075, 0.15, 0), dark)),
     paint(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 5).translate(0.14, 1.7, 0.05), wood),               // the parasol's stick
   ], false);
+  const head = mergeGeometries([                           // in the figure's own measure, so the same matrix places it; tipped about the neck when it is drawn
+    paint(new THREE.SphereGeometry(0.105, 12, 8).translate(0, 1.61, 0), face),                              // head
+    paint(new THREE.SphereGeometry(0.112, 10, 6, 0, TAU, 0, 1.35).rotateX(-0.85).translate(0, 1.612, -0.008), dark),       // hair: over the crown and down the back
+    // Dark glasses: two lenses, a bridge between them and an arm back to each ear, each a patch of a ball a little larger
+    // than the head. (A ball's patch: so far round from the front, PI / 2, and so far down from the crown.)
+    ...[-1, 1].map((sx) => paint(new THREE.SphereGeometry(0.11, 5, 3, PI / 2 + sx * 0.5 - 0.36, 0.72, 1.36, 0.44).translate(0, 1.61, 0), glass)),       // lenses
+    paint(new THREE.SphereGeometry(0.109, 2, 1, PI / 2 - 0.16, 0.32, 1.43, 0.1).translate(0, 1.61, 0), glass),              // bridge
+    ...[-1, 1].map((sx) => paint(new THREE.SphereGeometry(0.109, 4, 1, PI / 2 + sx * 1.2 - 0.36, 0.72, 1.45, 0.07).translate(0, 1.61, 0), glass)),       // arms
+    paint(new THREE.SphereGeometry(0.021, 6, 4).scale(0.8, 1, 1.1).translate(0, 1.578, 0.106), face),        // nose
+  ], false);
   const canopy = mergeGeometries([new THREE.ConeGeometry(0.8, 0.27, 18, 1, true).translate(0.14, 2.245, 0.05), new THREE.SphereGeometry(0.03, 6, 4).translate(0.14, 2.39, 0.05)], false);
   const figures = new THREE.InstancedMesh(figure, std({ vertexColors: true, roughness: 0.85 }), VISITOR_MAX);
+  const heads = new THREE.InstancedMesh(head, figures.material, VISITOR_MAX);
+  heads.name = 'visitor heads';                            // for a test to find
   const parasols = new THREE.InstancedMesh(canopy, std({ roughness: 0.75, side: THREE.DoubleSide }), VISITOR_MAX);
   const shade = new THREE.InstancedMesh(new THREE.CircleGeometry(0.62, 18).rotateX(-PI / 2).translate(0.14, 0.03, 0.05), new THREE.MeshBasicMaterial({ color: 0x0a1418, transparent: true, opacity: 0.2, depthWrite: false }), VISITOR_MAX);
   const M4 = new THREE.Matrix4(), R = new THREE.Quaternion(), S = new THREE.Vector3(), at = new THREE.Vector3(), C = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
-  for (const mesh of [figures, parasols, shade]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.frustumCulled = false; mesh.layers.set(1); mesh.count = 0; scene.add(mesh); }
-  figures.receiveShadow = parasols.receiveShadow = true;    // they darken in the palace's shadow, but cast none of their own: the shadow map is drawn once
+  for (const mesh of [figures, heads, parasols, shade]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.frustumCulled = false; mesh.layers.set(1); mesh.count = 0; scene.add(mesh); }
+  figures.receiveShadow = heads.receiveShadow = parasols.receiveShadow = true;    // they darken in the palace's shadow, but cast none of their own: the shadow map is drawn once
+  // Where a head goes: the figure's own place, with the head tipped about the neck as far as its visitor looks up or down and
+  // no further than a neck goes. The figure faces +z, so looking up is a turn the other way about x.
+  const TIP = new THREE.Matrix4(), HEAD = new THREE.Matrix4();
+  const headAt = (body, pitch) => {
+    const turn = -Math.max(-NECK_MOST, Math.min(NECK_MOST, pitch || 0));
+    TIP.makeRotationX(turn).setPosition(0, NECK * (1 - Math.cos(turn)), -NECK * Math.sin(turn));       // a turn about the neck, not about the feet: the neck stays where it is
+    return HEAD.multiplyMatrices(body, TIP);
+  };
 
   // --- figures of a visitor's own -------------------------------------------------
   // Someone wearing one has v.avatar, from the shared code: v.avatar.figure is what does not change (its triangles, and a
@@ -60,7 +82,7 @@ function buildVisitors() {
   const overAll = (mesh, order) => { mesh.renderOrder = 1e6 + order; if (!order) mesh.onBeforeRender = (renderer) => renderer.clearDepth(); mesh.matrixAutoUpdate = false; mesh.frustumCulled = false; mesh.layers.set(1); mesh.receiveShadow = true; return mesh; };
   // And the palace's own figure for a visitor who wears none: the coat and the parasol as meshes of their own, so that they
   // too can be drawn over everything.
-  const ownPlain = [figures, parasols].map((mesh, i) => { const part = overAll(new THREE.Mesh(mesh.geometry, mesh.material.clone()), i); part.material.transparent = true; part.visible = false; scene.add(part); return part; });
+  const ownPlain = [figures, parasols, heads].map((mesh, i) => { const part = overAll(new THREE.Mesh(mesh.geometry, mesh.material.clone()), i); part.material.transparent = true; part.visible = false; scene.add(part); return part; });
   // Behind it, the scene inside the frame is washed out, so that the figure reads as a picture of the visitor and not as
   // someone standing in the place: a pale sheet across the frame's square (v.square, its four corners in the place, from the
   // shared code), drawn after everything but the figure itself and over whatever is there.
@@ -108,18 +130,18 @@ function buildVisitors() {
       }
       M4.compose(at.set(v.x, v.y + v.bob, v.z), R, S.set(v.s, v.s * v.tall, v.s));
       if (v.self) {                                        // the visitor's own, in the palace's coat under their own parasol
-        for (const part of ownPlain) { part.matrix.copy(M4); part.matrixWorldNeedsUpdate = true; }
-        ownPlain[0].material.color.setRGB(v.coat[0], v.coat[1], v.coat[2]); ownPlain[1].material.color.set(v.colour); ownIsPlain = true;
+        for (const part of ownPlain) { part.matrix.copy(part === ownPlain[2] ? headAt(M4, v.pitch) : M4); part.matrixWorldNeedsUpdate = true; }
+        ownPlain[0].material.color.setRGB(v.coat[0], v.coat[1], v.coat[2]); ownPlain[1].material.color.set(v.colour); ownPlain[2].material.color.copy(ownPlain[0].material.color); ownIsPlain = true;
         continue;
       }
-      figures.setMatrixAt(plain, M4); parasols.setMatrixAt(plain, M4);
+      figures.setMatrixAt(plain, M4); parasols.setMatrixAt(plain, M4); heads.setMatrixAt(plain, headAt(M4, v.pitch));
       shade.setMatrixAt(plain, M4.compose(at.set(v.x, v.y, v.z), R, S.set(v.s, 1, v.s)));
-      figures.setColorAt(plain, C.setRGB(v.coat[0], v.coat[1], v.coat[2])); parasols.setColorAt(plain, C.set(v.colour));
+      figures.setColorAt(plain, C.setRGB(v.coat[0], v.coat[1], v.coat[2])); heads.setColorAt(plain, C); parasols.setColorAt(plain, C.set(v.colour));       // the head takes the coat's tint, as it did when it was part of the figure
       plain++;
     }
     for (const id of [...worn.keys()]) if (!kept.has(id)) takeOff(id);       // gone, or no longer wearing it
-    figures.count = parasols.count = shade.count = plain; wornShade.count = shaded;
-    if (plain) for (const mesh of [figures, parasols, shade]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
+    figures.count = heads.count = parasols.count = shade.count = plain; wornShade.count = shaded;
+    if (plain) for (const mesh of [figures, heads, parasols, shade]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
     if (shaded) wornShade.instanceMatrix.needsUpdate = true;
     for (const part of ownPlain) part.visible = ownIsPlain;
     wash.visible = !!framed;
@@ -133,7 +155,7 @@ function buildVisitors() {
 const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
   camera, view: canvas, headHeight: 2.5,
-  me: () => [P.x, P.gy, P.z, P.yaw],
+  me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is, and the way they look: round, and up or down
   draw: (list, dt) => drawVisitors(list, dt),
   self: true,                                              // while the You panel is open, the list has the visitor's own figure in it too, marked v.self, for them to see
   // The view is from the eyes of whatever the others see this visitor as. In a figure of their own (a cat, say) it is from

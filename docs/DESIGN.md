@@ -729,3 +729,30 @@ furniture, and anything on a phone. No person has tried it.
     bot's own, and the page names each. Deployed by
     Giles on 31 December 2026 and tried on a desktop and a phone:
     right.
+20. **A head that tips with its visitor's view, and a face to
+    show it** (31 December 2026). Giles, after the street: every
+    site should show which way someone looks up or down. The page
+    told the shared code which way a visitor faced and no more; it
+    now sends the look up and down too (the fifth number of `me`
+    in `src/85-visitors.js`; the protocol always carried it, so
+    nothing changed on the server). The figure's head was a plain
+    ball with a cap of hair, part of the one mesh, and had no
+    front to tip. It is now a mesh of its own (`heads`), tipped
+    about the neck as far as its visitor looks, up to 34 degrees
+    either way, with: **dark glasses**, two lenses, a bridge and
+    an arm to each ear, the palace's answer to the street's visor
+    and at the height the view is from; a small nose; and the
+    hair moved over the crown and down the back, so that from the
+    side the line between face and hair tips too. A straw hat was
+    thought of and left: the parasol's stick is 3.5 cm from the
+    head, and a brim wide enough to read would cut it. The head
+    takes the coat's tint as it did when it was part of the
+    figure. The visitor's own figure in the You panel's frame has
+    the head too. Looked at in pictures from the side and from
+    three-quarters in front, at five angles, after a first try
+    whose glasses were one black band (a censor's bar) and whose
+    nose was a spike. `test/gaze.cjs` is new, two visitors: the
+    second page is told, tips the head as far about a neck that
+    stays put, and stops at the limit; it leaves three pictures
+    in `shots/`. Giles, shown the pictures: "loving the mafia
+    vibe from the palazzo figures". Not yet deployed.

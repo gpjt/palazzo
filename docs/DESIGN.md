@@ -794,4 +794,8 @@ furniture, and anything on a phone. No person has tried it.
     its picture was looked at: the view tipped up thirty
     degrees, and the cat in the frame seen from the side. The
     palace's own figure in the frame is not turned yet: that
-    waits for the frame in every site.
+    waits for the frame in every site. Deployed by Giles on 31
+    December 2026 and tried: "All works well!" **Seen by him
+    then, and logged to be fixed soon**: panning the view with
+    the panel open, the pale sheet behind the framed figure
+    lags and judders behind the gilt frame. Not looked into.

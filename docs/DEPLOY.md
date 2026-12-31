@@ -164,7 +164,8 @@ no restart ("Updating"). To check it, wearing a figure from a file
 (core's test cat): look well up, at the sky or at someone's face,
 and press You. The figure in the frame should be seen from the side,
 as if from level with it, and not from underneath; the same looking
-down, and not from above. Not yet deployed.
+down, and not from above. Deployed by Giles on 31 December 2026 and
+tried: right.
 
 **Moved to `wwwad-core` `be1f55b`: an avatar's head tips too** (31
 December 2026; `docs/DESIGN.md`, "Done since the move", 21). The

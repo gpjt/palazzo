@@ -755,4 +755,5 @@ furniture, and anything on a phone. No person has tried it.
     second page is told, tips the head as far about a neck that
     stays put, and stops at the limit; it leaves three pictures
     in `shots/`. Giles, shown the pictures: "loving the mafia
-    vibe from the palazzo figures". Not yet deployed.
+    vibe from the palazzo figures". Deployed by him on 31 December
+    2026 and tried: right.

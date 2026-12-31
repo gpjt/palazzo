@@ -1,0 +1,9 @@
+{"w":390,"h":780,"touch":true,"mobile":true,"cfg":{"manual":true,"tour":"palace.shore"},"tol":0.02,"eval":[
+{"js":"['a link to one stop opens there; on a screen taller than it is wide, at the stop\\'s other framing', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), __dbg.P.x, __dbg.P.z, +(__dbg.P.yaw * 180 / Math.PI).toFixed(1), __dbg.zoom]","expect":["a link to one stop opens there; on a screen taller than it is wide, at the stop's other framing","The far shore, 2 of 4",0,12.6,190,3]},
+{"js":"['the bar fits the screen', (() => { const bar = document.getElementById('tour').getBoundingClientRect(); return bar.left >= 0 && bar.right <= innerWidth && bar.bottom <= innerHeight; })(), [...document.querySelectorAll('#tour button, #tour a')].every((b) => b.getBoundingClientRect().height >= 40)]","expect":["the bar fits the screen",true,true]}
+],"shots":[
+{"out":"shots/tour_terrace_phone.jpg","tour":"palace.terrace","ui":1},
+{"out":"shots/tour_shore_phone.jpg","tour":"palace.shore","ui":1},
+{"out":"shots/tour_hall_phone.jpg","tour":"palace.hall","ui":1},
+{"out":"shots/tour_tempietto_phone.jpg","tour":"palace.tempietto","ui":1}
+]}

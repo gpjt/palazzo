@@ -123,6 +123,7 @@ async function main() {
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card (decision 20 in the design note)
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+  if (tour) tourBegin();                                    // the address asked for a tour: its bar, and its first view (82-tour.js)
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame_(t); });
@@ -131,12 +132,21 @@ async function main() {
 
 function installDebug() {                                  // hooks for the headless render harness; never set on the published page
   window.__dbg = {
+    // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, { intro: seconds }, { pos, look },
+    // or { tour: 'palace.shore' } for a stop of a tour (82-tour.js), which is then the view the owner is shown by that name.
+    // With a place, a walk or a stop, t: seconds puts the page's clock there first, and zoom: times brings the view nearer.
+    // With a stop that has a time of its own, after: seconds is that much later than it.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(0.016); }
-      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0); walker.setMode('walk'); update(0.016); }
+      if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); s = Object.assign(stop, s); }
+      if (s.after) s.t = (s.t || 0) + s.after;
+      const step = 0.016;                                  // a walking view moves the body on by one frame, and the clock with it
+      if (s.t !== undefined && (s.place !== undefined || s.walk)) clock = s.t - step;
+      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(step); }
+      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(step); }
       else if (s.intro !== undefined) { walker.setMode('intro'); clock = s.intro; update(0); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); skyUniforms.uTime.value = 0; }
+      camera.zoom = s.zoom || 1;                            // a view that asks for none is at 1, whatever the one before was
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else { resize(); if (walker.mode === 'intro') update(0); }
       renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
@@ -147,6 +157,7 @@ function installDebug() {                                  // hooks for the head
     passTris() { water.visible = false; renderer.render(scene, camera); const main = renderer.info.render.triangles, calls = renderer.info.render.calls; water.visible = true; return { main, calls }; },
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt,
+    get clock() { return clock; }, get zoom() { return camera.zoom; },       // the page's clock, and how near the view is brought: what a stop of a tour sets
     // For a picture with figures in it and no server. An entry is as the shared code hands one over; the coat is what dress() in 85-visitors.js would have added.
     drawVisitors: (list, dt) => drawVisitors(list.map((v, i) => (v.coat ? v : Object.assign(v, { coat: COATS[i % COATS.length] }))), dt),
     avatar: (bytes) => wwwadAvatarBody(wwwadAvatarRead(new Uint8Array(bytes))),       // a figure of a visitor's own, for an entry of that list to wear ({ ..., speed, avatar }): the avatar test's

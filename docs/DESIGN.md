@@ -683,7 +683,12 @@ furniture, and anything on a phone. No person has tried it.
     still. **Left, and queued by him:** "a tiny amount of
     flicker, around the shoreline". Not looked into; a guess is
     the far land against the water where the two meet, which the
-    houses' cure does nothing for.
+    houses' cure does nothing for. **Not seen from his phone**
+    (Giles, 31 December 2026, once the far shore had a stop of a
+    tour, `?tour=palace.shore`, which brings it three times
+    nearer): "it's not visible from my phone". He first saw it on
+    a desktop; whether it is still there on one has not been
+    looked at since.
 18. **Moved to wwwad-core `55b4e5f`: the site may be opened to
     everyone** (30 December 2026). Giles means to write about the
     project in public, so a list of friends will no longer do: core
@@ -799,3 +804,34 @@ furniture, and anything on a phone. No person has tried it.
     then, and logged to be fixed soon**: panning the view with
     the panel open, the pale sheet behind the framed figure
     lags and judders behind the gilt frame. Not looked into.
+
+22. **Tours for Giles to look at, and wwwad-core `0c841be`** (31
+    December 2026). The palace is the first of the project's older
+    sites to take the site template's tours (its `CHANGES.md`, "31
+    December 2026, last"), as a trial of those steps on a site
+    whose files are not the template's. `?tour=palace` after the
+    address opens the page alone, with no connection for presence,
+    chat or voice, at the first of four views, and a bar steps
+    through them: on arriving on the terrace
+    (`?tour=palace.terrace`), the far shore brought three times
+    nearer (`?tour=palace.shore`, where the little flicker at the
+    houses' waterline is, still queued), the great hall
+    (`?tour=palace.hall`) and the Interstice's door
+    (`?tour=palace.tempietto`). `src/82-tour.js` is the
+    template's file with the palace's stops; `CLAUDE.md` has the
+    rule and the section, "Showing the owner". The pin brings only
+    the shot tool, which now counts an error on the page's console
+    as a problem: none of the palace's shots has one. `npm test`
+    passes (exit 0), `npm run test:tour` among it: the bar, the
+    stops, the zoom, the address kept, a named shot moving the
+    bar, and at a phone's shape the far shore's other framing and
+    a bar that fits. The eight pictures were looked at. **What
+    the steps had left out** went back into the template: the
+    tour's file must come before the one that starts the visitors
+    code; the bar's colours go by the page's own names; and
+    `npm run shot` does not build the page here. **Seen in the
+    phone's picture of the tempietto, not new, and queued by
+    Giles that day**: the words that name a door ("To the
+    Interstice", and where it leads) lie over the palace's name
+    at the top of a narrow screen. Only the page changes, so it
+    goes out without a restart. Not deployed.

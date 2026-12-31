@@ -16,12 +16,13 @@
     "test:voice": "node node_modules/wwwad-core/test/tools/voice.cjs",
     "test:avatar": "node node_modules/wwwad-core/test/tools/avatar.cjs",
     "test:gaze": "node test/gaze.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar && npm run test:gaze",
+    "test:tour": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs tour.json && node node_modules/wwwad-core/test/tools/shot.cjs tour-phone.json",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar && npm run test:gaze && npm run test:tour",
     "shot": "node node_modules/wwwad-core/test/tools/shot.cjs"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#407838b7eaaa5121120643106f4a1bdb7944f1b174b702dd691cb2c34595a440",
+    "wwwad-core": "github:gpjt/wwwad-core#0c841bebd4fc2210dab79ed028f5dcff3fb4b1351341c4658c5cdda72b000d8a",
     "wwwad-walk": "github:gpjt/wwwad-walk#59b59ac158db267c77da6b533c76d5cc00af308f4ece719c3f69cb6e8de5953d"
   },
   "devDependencies": {

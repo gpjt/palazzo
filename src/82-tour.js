@@ -38,11 +38,13 @@
 //   under: y                     the floor at or below this height, where one floor is over another
 //
 // For your own pictures of a stop (`npm run shot`), a shot names it: {"out":"shots/try.jpg","tour":"palace.shore"}. With
-// "cfg":{"manual":true,"tour":"palace"} beside "shots" in the spec the tour is open, as the address would open it, and the bar
-// is in the picture. Any shot may give "t", a time for the page's clock, and "zoom". A shot of a stop that has a time may give
-// "after", seconds later than it: the start, the middle and the end of something are then three shots of one stop. The clock
-// jumps there, and the frames between are not played: right for a thing worked out from the clock, while a thing that builds
-// up as it goes (a trail, a line being drawn) must be able to make what it would have built by then.
+// "address":"?tour=palace" beside "shots" in the spec the page is opened at that address, as a link opens it, so the tour is
+// open and the bar is in the picture. There is no test setting that opens a tour, and there should be none: one that stood in
+// for the address would pass when the address itself was broken. Any shot may give "t", a time for the page's clock, and
+// "zoom". A shot of a stop that has a time may give "after", seconds later than it: the start, the middle and the end of
+// something are then three shots of one stop. The clock jumps there, and the frames between are not played: right for a thing
+// worked out from the clock, while a thing that builds up as it goes (a trail, a line being drawn) must be able to make what
+// it would have built by then.
 //
 // test/tour.json and test/tour-phone.json check this file's own tour (npm run test:tour). Change them when you change the
 // tours.
@@ -57,10 +59,11 @@ const TOURS = {
   ],
 };
 
-// Which tour was asked for, by the page's address, or by a test in its settings. What the address says is only ever looked
-// up in the lists above: a name that is not there opens the page as usual.
+// Which tour was asked for, by the page's address: the tour's name, then a stop's if one is named. A stop's name need only be
+// its own within its tour, since the address always says both. What the address says is only ever looked up in the lists
+// above: a name that is not there opens the page as usual.
 const tour = (() => {
-  const asked = String((TEST && TEST.tour !== undefined ? TEST.tour : new URLSearchParams(location.search).get('tour')) || '');
+  const asked = String(new URLSearchParams(location.search).get('tour') || '');
   const [name, stop] = asked.split('.'), stops = Object.hasOwn(TOURS, name) ? TOURS[name] : null;
   return stops ? { name, stops, at: Math.max(0, stops.findIndex((row) => row[0] === stop)) } : null;
 })();

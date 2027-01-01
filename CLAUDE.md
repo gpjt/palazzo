@@ -305,7 +305,7 @@ In the order you will come to them:
 
   ```
   npm run build
-  npm run shot -- '{"w":390,"h":780,"cfg":{"manual":true,"tour":"palace"},"shots":[{"out":"shots/try.jpg","tour":"palace.shore"}]}'
+  npm run shot -- '{"w":390,"h":780,"address":"?tour=palace","shots":[{"out":"shots/try.jpg","tour":"palace.shore"}]}'
   ```
 
   (`npm run shot` does not build the page here: build first.) See

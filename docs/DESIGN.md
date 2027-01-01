@@ -836,4 +836,29 @@ furniture, and anything on a phone. No person has tried it.
     at the top of a narrow screen. Only the page changes, so it
     goes out without a restart. **Deployed by Giles on 31
     December 2026**, who reports that the tour works on the live
-    site.
+    site. **The tour's tests open a real address since 1 January
+    2027**, by the template's entry of that day: they opened the
+    tour by a test setting that stood in for the address, which
+    would have passed with the address broken (found by Vaporum
+    Base's agent in its own site). The setting is gone from
+    `src/82-tour.js`; the specs give the shot tool an `address`,
+    and one walks away from the far shore, loads the page again
+    and finds itself back at that stop, brought as near, with the
+    rest of the address kept. Nothing a visitor meets changed by
+    that. `npm run test:tour` passes (17 and 2 checks). It came
+    with `wwwad-core` `e7389ac`, whose shot tool opens a page at
+    an address and loads it again.
+23. **Moved to wwwad-walk `6ef3ccb`: a touch numbered below zero**
+    (1 January 2027). The walking library kept the browser's
+    number for the touch on the joystick, and for the one that
+    looks, and took a number below zero as no touch at all. An
+    iPhone's numbers are reported to be large and sometimes
+    negative, and there a second thumb on one side took over from
+    the first. Found by reading, after two visitors could not swim
+    in Nerathis on their iPhones on 31 December 2026: that place's
+    own code asked the same question where it stopped them
+    moving, and its cure was confirmed on one of the phones.
+    Nobody has reported the fault in the palace. Nothing in
+    `src/` changed for it. `npm run test:page` has the check, in
+    the walking library's tool. The whole suite passes (exit 0) on
+    both pins.

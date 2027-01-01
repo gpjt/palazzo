@@ -157,6 +157,34 @@ and You, and on a phone the four should fit one row. It goes while
 the You panel or the box for typing chat is open. Deployed by Giles
 on 31 December 2026 and tried on a desktop and a phone: right.
 
+**Left with no `.venv`, and how** (found on 1 January 2027).
+The agent that had just taken over Amagasa Street found its server
+running from memory, with no program on disk to start from, and
+Giles's listing of the machine that evening showed the same of this
+site: no `node_modules/wwwad-core/server/.venv/bin/wwwad-server`
+here. **The fault was in the records below and in the commands
+given with them.** Several say of an update that moved a pin that
+"the page alone changed, so `git pull` and the build line are
+enough, with no restart". That was wrong each time: a moved pin
+changes `package.json`, and "Updating" has always said the short
+update is for when it is untouched. The command given to Giles for
+those updates had `npm ci` in it, so that the page would be built
+from the new shared code, and neither `uv sync` nor a restart
+after it. `npm ci` took the `.venv` away with `node_modules`, and
+the server ran on from what it had in memory. A restart, a crash or
+a reboot would have left the site down. Which of the entries below
+were so: every one that names a move of `wwwad-core` or
+`wwwad-walk` and says the build line was enough. The cure is the
+whole update, given to Giles on 1 January 2027 as the one line now
+in "Updating". **He ran it that night, for this site and the other,
+and reports that "all looks good"**: the line ends by listing the
+server's program and saying the service is active, and he was asked
+to sign in and join in after. That update was of the commit before
+the guard, so the guard itself has not yet run on the machine.
+"Updating" now says which update to use by one test alone
+(are `package.json` or `place.json` touched?), and the build
+refuses or warns (`docs/DESIGN.md`).
+
 **Moved to `wwwad-walk` `6ef3ccb` and `wwwad-core` `e7389ac`** (1
 January 2027; `docs/DESIGN.md`, "Done since the move", 22 and 23).
 The page alone changed (core's part is a test tool), so `git pull`
@@ -266,8 +294,8 @@ once").
    sudo -u wwwad -H bash
    cd /opt/palazzo
    npm ci --omit=dev
-   npm run build
    uv sync --project node_modules/wwwad-core/server --no-dev
+   npm run build
    exit
    ```
 
@@ -661,8 +689,8 @@ sudo -u wwwad -H bash
 cd /opt/palazzo
 git pull
 npm ci --omit=dev
-npm run build
 uv sync --project node_modules/wwwad-core/server --no-dev
+npm run build
 exit
 ```
 
@@ -674,10 +702,41 @@ sudo systemctl restart palazzo
 
 `npm ci` empties `node_modules` and fills it again, which takes the
 server's `.venv` with it; that is why `uv sync` is run every time, and
-why the service is restarted afterwards. When only this site's own page
-has changed (`package.json` and `place.json` untouched), `git pull` and
-the build line are enough, with no restart: the server reads the page
-from disk for each request.
+why the service is restarted afterwards. **Never the one without the
+other.** A site left with no `.venv` runs on from memory and cannot
+start again after a restart, a crash or a reboot, and nothing shows it
+(it happened here: "Left with no `.venv`", above). The whole update
+on one line, which restarts the service only if everything before it
+worked and the server's program is there:
+
+```
+sudo -u wwwad -H bash -c "cd /opt/palazzo && git pull && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build && ls -l node_modules/wwwad-core/server/.venv/bin/wwwad-server" && sudo systemctl restart palazzo && systemctl is-active palazzo
+```
+
+If it stops early, do not restart by hand: the running server may be
+all there is.
+
+**Which update: look at `package.json` and `place.json`, and at
+nothing else.** If the commits being deployed touch either, it is
+the whole update, whatever the change is for. A pin that moved for
+a test tool alone has still moved, and the build takes the shared
+page code from `node_modules`. When neither file is touched, `git
+pull` and the build line are enough, with no restart: the server
+reads the page from disk for each request.
+
+```
+sudo -u wwwad -H bash -c "cd /opt/palazzo && git pull && npm run build"
+```
+
+**There is no `npm ci` in the short update, and there must never
+be.** The build guards both mistakes since 1 January 2027
+(`build.mjs`): it refuses, writing nothing, when `node_modules` does
+not hold the commits `package.json` names, which is what the short
+update meets after a pin has moved; and it prints a `NOTE` when the
+server has no `.venv`. A refusal means the whole update. A `NOTE`
+on the deployed machine means `uv sync` before anything else. (In
+the whole update `uv sync` comes before the build for that reason:
+a `NOTE` is then always a fault, and never to be passed over.)
 
 A restart drops everyone here for a few seconds. Pages reconnect by
 themselves and denizens rejoin without being asked.

@@ -164,7 +164,8 @@ and the build line are enough, with no restart ("Updating"). To
 check it, on an iPhone if one is to hand: walk with the left thumb
 held on the joystick, and tap the left of the screen with another
 finger. The joystick should stay under the thumb. On any phone,
-walking and looking should be as they were.
+walking and looking should be as they were. Deployed by Giles on 1
+January 2027.
 
 **Tours, and `wwwad-core` `0c841be`** (31 December 2026;
 `docs/DESIGN.md`, "Done since the move", 22). The page alone changed

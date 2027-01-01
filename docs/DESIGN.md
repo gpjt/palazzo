@@ -862,3 +862,11 @@ furniture, and anything on a phone. No person has tried it.
     `src/` changed for it. `npm run test:page` has the check, in
     the walking library's tool. The whole suite passes (exit 0) on
     both pins.
+24. **Moved to wwwad-core `47b8c79`: one site's browser tests at
+    a time** (1 January 2027). A test tool alone: the first
+    browser a test process starts waits for its turn on the
+    machine, so that this site's tests and another's, started by
+    agents that know nothing of each other, do not run together
+    (core's `docs/TESTING.md`, "The tools"). Nothing a visitor
+    meets changed, and nothing is to be deployed for it.
+    `npm run test:tour` passes on the pin.

@@ -134,7 +134,7 @@ do) and `portal-nerathis.jpg` (21 kB), in `static/pictures/`.
 **They are files beside the page, since 17 December 2026** (decision 30
 in `world-wide-wad`'s design note; wwwad-core's `docs/STATIC.md` is the
 account of such files). Until then the build wrote them into the page
-as text, and the page was 316 kB; it is now 218 kB. `place.json` lists
+as text, and the page was 316 kB; then it was 218 kB. `place.json` lists
 the folder under `static`, with the name `pictures` and the address
 `/static/pictures/`. The build writes that name and address into the
 page (`build.mjs`), and `75-portal.js` asks for each picture by name

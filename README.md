@@ -19,7 +19,12 @@ here, with its history, and rebuilt on wwwad-core and wwwad-walk; the
 place itself is unchanged. Three portals lead out, to Amagasa Street,
 Nerathis and the Interstice, the tower with a door to every site, and
 each of those has a portal here; so has Hainmoor, which is now reached
-through the Interstice. See
+through the Interstice. Since then it has gained voice chat, with
+controls for the place's own sound (22 December); figures of a
+visitor's own, from a file (milestone 9, 28 December: the one site
+that takes them so far); sign-in for anyone with a Google account
+and a link to a privacy page (30 December); and tours, links that
+open the page alone at a view (`?tour=palace`, 31 December). See
 `docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
 deployed, at `palazzo.gpjt.dev`.
 
@@ -30,7 +35,9 @@ npm install
 npx playwright install chromium     # once, for the tests; or set CHROME_PATH
 npm run check                       # build + syntax check
 npm run smoke                       # check, then one quick headless look at the page
-npm test                            # check, then every test (about five minutes)
+npm test                            # check, then every test (some minutes; longer if another site's tests are running)
+npm run test:tour                   # one part of it: the tours
+npm run shot -- '<spec>'            # a picture, to be looked at
 npm run serve                       # build, then serve it on http://127.0.0.1:8766/
 ```
 

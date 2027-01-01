@@ -887,6 +887,6 @@ furniture, and anything on a phone. No person has tried it.
     same page byte for byte as without the blocks); a pin changed
     in `package.json` (refused, nothing written); the `.venv`
     moved aside (built, with the `NOTE`); npm's record moved aside
-    (refused). No test in the suite does any of it. Not yet run
-    on the deployed machine: the cure went out that night from the
-    commit before it, and Giles reports that all looks good.
+    (refused). No test in the suite does any of it. Run on the
+    deployed machine that night, by the short update after the
+    cure: no refusal and no `NOTE` (Giles: "no errors").

@@ -168,6 +168,8 @@ its address: the menu should also hold "Tuning", open, with eight
 controls, "Reset tuning", "Copy settings as JSON" and a line about
 the nearest voice. Move "Reverb amount" and the other's voice
 should change; load the page again and it should be back at 0.15.
+Deployed by Giles on 2 January 2027, who went through those
+steps and confirms it works as described.
 
 **Left with no `.venv`, and how** (found on 1 January 2027).
 The agent that had just taken over Amagasa Street found its server

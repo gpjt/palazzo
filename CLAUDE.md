@@ -368,3 +368,9 @@ In the order you will come to them:
 - Say what a claim rests on: read in the source, shown by a test,
   documented, or only plausible.
 - Commit or push only when asked. Commit directly to `main`.
+- **Deploy commands, and what to try after them, are given only
+  once what they deploy is pushed.** Ask whether to commit and push
+  in a message with no deploy command in it, and give the commands
+  in the message that reports the push. A command that stands above
+  a closing question is easily run before the question is read
+  (Giles, 2 January 2027).

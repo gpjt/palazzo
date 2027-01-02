@@ -908,3 +908,7 @@ furniture, and anything on a phone. No person has tried it.
     0) on the pin; none of the palace's tests opens that section,
     which core's own tests do. Not looked at here: the palace's
     menu at that address, which needs someone joined in.
+    **Deployed and tried by Giles the same day**: the plain
+    address has no such section, the address with `?sound=tune`
+    has it, a number moved there changes what is heard, and it
+    is back at the palace's own when the page is loaded again.

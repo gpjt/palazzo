@@ -157,6 +157,18 @@ and You, and on a phone the four should fit one row. It goes while
 the You panel or the box for typing chat is open. Deployed by Giles
 on 31 December 2026 and tried on a desktop and a phone: right.
 
+**Moved to `wwwad-core` `c8f8e23`: "Tuning" at `?sound=tune`** (2
+January 2027; `docs/DESIGN.md`, item 26). The whole update, since
+`package.json` is touched. To check it, with a second person or a
+second device signed in and joined in: at the palace's plain
+address the sound menu (the arrow beside the loudspeaker, with the
+sound on) should hold "Voices" and "Reset the volume" and nothing
+under them. Then open the palace with `?sound=tune` on the end of
+its address: the menu should also hold "Tuning", open, with eight
+controls, "Reset tuning", "Copy settings as JSON" and a line about
+the nearest voice. Move "Reverb amount" and the other's voice
+should change; load the page again and it should be back at 0.15.
+
 **Left with no `.venv`, and how** (found on 1 January 2027).
 The agent that had just taken over Amagasa Street found its server
 running from memory, with no program on disk to start from, and

@@ -890,3 +890,21 @@ furniture, and anything on a phone. No person has tried it.
     (refused). No test in the suite does any of it. Run on the
     deployed machine that night, by the short update after the
     cure: no refusal and no `NOTE` (Giles: "no errors").
+26. **Moved to wwwad-core `c8f8e23`: the voice numbers are the
+    owner's "Tuning"** (2 January 2027). The sound menu's
+    "Advanced" section, which every denizen had, is now "Tuning"
+    and is shown only when the page's address ends `?sound=tune`:
+    the voice code's numbers, "Reset tuning", "Copy settings as
+    JSON" and the line about the nearest voice. They are how
+    Giles set the palace's echo by ear, and no preference of a
+    visitor's. No browser remembers those numbers now, and what
+    one held is dropped when it next loads the page; the
+    loudspeaker and the two sliders are remembered as before.
+    Signing in comes back to the plain address, so he signs in
+    and joins in first and then opens that one. The palace is
+    the first site to take it. Nothing in `src/` changed but a
+    comment: the palace's own numbers are given in
+    `src/87-sound.js` as they were. The whole suite passes (exit
+    0) on the pin; none of the palace's tests opens that section,
+    which core's own tests do. Not looked at here: the palace's
+    menu at that address, which needs someone joined in.

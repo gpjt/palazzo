@@ -25,7 +25,7 @@ function bindSound() {
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
     // How the palace sounds: its reverb. Giles's numbers, set by ear on the deployed palace on 22 December 2026, in the sound
-    // menu under "Advanced", and given as what "Copy settings as JSON" copied. A little of it, short and bright, as stone
+    // menu under "Advanced" (since 2 January 2027 "Tuning", shown only at ?sound=tune), and given as what "Copy settings as JSON" copied. A little of it, short and bright, as stone
     // answers, and fading with distance as the voice itself does. How much the far ear hears of someone to one side he left
     // as the shared code has it, so it is not said here. Change these only to numbers he gives.
     tune: { reverb: 0.15, reverbSeconds: 0.9, reverbBright: 8100, reverbDelayMs: 20, reverbFar: 1 },

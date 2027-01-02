@@ -9,7 +9,6 @@
 // of its size. docs/DESIGN.md says where each comes from and how it is remade.
 import fs from 'node:fs';
 import path from 'node:path';
-import staticFiles from 'wwwad-core/scripts/static.cjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 
 // The shared code is taken from node_modules, so a page is only as new as what is installed there. If package.json names one
@@ -34,6 +33,10 @@ const root = path.dirname(new URL(import.meta.url).pathname);
     process.exit(1);
   }
 }
+// Only now is anything loaded from the shared code: an `import` at the top of this file would be run before the check above,
+// and with nothing installed would stop the build with Node's own error in place of the words above (found in Tallowwick,
+// 2 January 2027).
+const { default: staticFiles } = await import('wwwad-core/scripts/static.cjs');
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
 const shared = (...f) => fs.readFileSync(path.join(root, 'node_modules', ...f), 'utf8');
 const client = [['wwwad-core', 'client', 'wwwad.js'], ['wwwad-core', 'client', 'wwwad-chat.js'], ['wwwad-core', 'client', 'wwwad-visitors.js'], ['wwwad-core', 'client', 'wwwad-links.js'],

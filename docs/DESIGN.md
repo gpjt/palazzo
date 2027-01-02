@@ -890,10 +890,17 @@ furniture, and anything on a phone. No person has tried it.
     (refused). No test in the suite does any of it. Run on the
     deployed machine that night, by the short update after the
     cure: no refusal and no `NOTE` (Giles: "no errors").
+    A fifth case was missed, and found by Tallowwick's keeper on 2
+    January 2027: with nothing installed at all, the build stopped
+    with Node's own error before the check ran, because the shared
+    code was loaded by an `import` at the top of the file. That line
+    is now under the check. Tried here that day: the page is the same
+    byte for byte, and `build.mjs` with `package.json` alone in an
+    empty folder names each pin and says to run `npm ci`.
 26. **Moved to wwwad-core `c8f8e23`: the voice numbers are the
     owner's "Tuning"** (2 January 2027). The sound menu's
     "Advanced" section, which every denizen had, is now "Tuning"
-    and is shown only when the page's address ends `?sound=tune`:
+    and is shown only when the page's address has `?sound=tune`:
     the voice code's numbers, "Reset tuning", "Copy settings as
     JSON" and the line about the nearest voice. They are how
     Giles set the palace's echo by ear, and no preference of a

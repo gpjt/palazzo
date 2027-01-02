@@ -919,3 +919,26 @@ furniture, and anything on a phone. No person has tried it.
     address has no such section, the address with `?sound=tune`
     has it, a number moved there changes what is heard, and it
     is back at the palace's own when the page is loaded again.
+27. **Moved to wwwad-core `3cdfbf0`: a page closes its own
+    connection as it is left** (2 January 2027). Giles found a
+    visitor left standing in the Interstice and in Tallowwick
+    after loading the page again, and then here: joined in,
+    not having moved, he changed the address to end
+    `?sound=tune`, and the visitor he had been was still in the
+    place. In the Interstice such a one stood where he had
+    walked to, so it was the page he had left, and it was
+    there for minutes. The server drops a connection that has
+    gone silent within a minute (tried in core), so the browser
+    was still answering for the old page. Why it does was not
+    found; a page kept whole for the Back button would fit a
+    changed address, and nothing yet fits the one a reload
+    that skips the cache left. Core's page now closes its
+    connection itself when it is left, opens it again if the
+    browser kept the page and shows it again, and opens none
+    while the browser is only loading it ahead of being asked
+    for. The project's design note has all that was tried.
+    Nothing in `src/` changed. The pin also brings the tests'
+    turns in fair order (core `3b745ca`). The palace is the
+    first site to take it, as the place to see whether it is
+    the cure: the tests' browser never showed the fault, so no
+    test here can say.

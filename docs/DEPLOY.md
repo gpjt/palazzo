@@ -171,6 +171,16 @@ should change; load the page again and it should be back at 0.15.
 Deployed by Giles on 2 January 2027, who went through those
 steps and confirms it works as described.
 
+**Moved to `wwwad-core` `3cdfbf0`: a page closes its own
+connection as it is left** (2 January 2027; `docs/DESIGN.md`, item
+27). The whole update, since `package.json` is touched. To check
+it, alone in the palace, joined in, with no other tab on it: walk
+a few steps, put `?sound=tune` on the end of the address and press
+Enter; there should be nobody where you had walked to. Then load
+the page again with Shift held, and again there should be nobody
+but you. Before this update each of those left the visitor you had
+been standing in the place.
+
 **Left with no `.venv`, and how** (found on 1 January 2027).
 The agent that had just taken over Amagasa Street found its server
 running from memory, with no program on disk to start from, and
